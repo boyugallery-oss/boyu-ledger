@@ -207,10 +207,20 @@
     .calv-day { font-size: 0.68rem; color: #999; padding: 0 6px; height: 19px; box-sizing: border-box; display: flex; justify-content: space-between; align-items: flex-start; line-height: 15px; }
     .calv-cell.out .calv-day { color: #D5D5D0; }
     .calv-cell.today .calv-day b { background: #1C1C1C; color: white; border-radius: 10px; padding: 0 6px; font-weight: 600; margin-left: -4px; }
-    .calv-bar { height: 17px; margin-bottom: 2px; font-size: 0.64rem; line-height: 17px; padding: 0 5px; white-space: nowrap; overflow: hidden; text-overflow: clip; cursor: pointer; font-weight: 500; }
-    .calv-bar.s { border-radius: 4px 0 0 4px; margin-left: 3px; }
-    .calv-bar.e { border-radius: 0 4px 4px 0; margin-right: 3px; }
-    .calv-bar.s.e { border-radius: 4px; }
+    .calv-bar { position: relative; height: 17px; margin-bottom: 2px; font-size: 0.64rem; line-height: 17px; padding: 0 5px; white-space: nowrap; overflow: hidden; text-overflow: clip; cursor: pointer; font-weight: 500; }
+    /* 真正開始、結束那天是圓頭；延續到下一週的地方切齊 */
+    .calv-bar.s { border-radius: 9px 0 0 9px; margin-left: 3px; padding-left: 7px; }
+    .calv-bar.e { border-radius: 0 9px 9px 0; margin-right: 3px; }
+    .calv-bar.s.e { border-radius: 9px; }
+    .calv-st { display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; }
+    .calv-cont { opacity: 0.7; font-weight: 400; }
+    /* 交件日：長條上一個比長條深的圓圈，寫「交」 */
+    .calv-dlx.done { opacity: 0.4; }
+    .calv-dlx:hover { transform: scale(1.2); }
+    @keyframes dueFlash { 0%, 60% { background: #FFF3C4; } 100% { background: transparent; } }
+    .due-flash { animation: dueFlash 1.6s ease-out; }
+    .calv-dlx { cursor: pointer; transition: transform 0.12s; position: absolute; right: 3px; top: 1.5px; width: 14px; height: 14px; border-radius: 50%; color: #FFF; font-size: 9px; font-weight: 600; font-style: normal; line-height: 14px; text-align: center; z-index: 2; }
+    .cal-sw { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
     /* 月曆上的色條比標籤深一點才看得清楚；名稱可以延伸到後面幾天 */
     .calv-bar.b-接洽中 { background: #FFE2C2; } .calv-bar.b-進行中 { background: #FAEDB4; }
     .calv-bar.b-暫停 { background: #E3DAFB; }   .calv-bar.b-已完成 { background: #CFEEDA; }
@@ -227,6 +237,35 @@
     .cal-li .badge { font-size: 0.66rem; padding: 2px 8px; cursor: inherit; flex-shrink: 0; }
     @media (max-width: 640px) { .calv-cell { height: 66px; } .calv-bar { font-size: 0.56rem; padding: 0 2px; } .calv-day { padding: 0 3px 3px; } .calv-dl { display: none; } }
     /* 月曆：年檢視（每個專案一列，橫條橫跨 12 個月） */
+    /* 工時（時程裡的第三個分頁）：一週一頁，每個案子三格，點 − ＋ 以半天為單位 */
+    .tm-tip { font-size: 0.74rem; color: #999; margin: 2px 0 12px; line-height: 1.6; }
+    .tm-grid { border: 1px solid #EEEDE9; border-radius: 10px; overflow: hidden; }
+    .tm-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 108px) 52px; align-items: center; border-top: 1px solid #F2F2EF; padding: 6px 12px; min-height: 40px; }
+    .tm-row:first-child { border-top: none; }
+    .tm-row.head { background: #FAFAF8; font-size: 0.7rem; color: #AAA; min-height: 30px; }
+    .tm-row.head span, .tm-row.foot span { text-align: center; }
+    .tm-row.foot { background: #FAFAF8; font-weight: 600; font-size: 0.8rem; }
+    .tm-name { font-size: 0.82rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; padding-right: 8px; }
+    .tm-name:hover { text-decoration: underline; }
+    .tm-name small { color: #AAA; font-size: 0.68rem; margin-left: 6px; }
+    .tm-step { display: flex; align-items: center; justify-content: center; gap: 2px; }
+    .tm-step button { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #E5E5E2; background: #FFF; color: #666; cursor: pointer; font-size: 0.85rem; line-height: 1; padding: 0; }
+    .tm-step button:hover { background: #F5F5F3; color: #1C1C1C; }
+    .tm-step b { min-width: 30px; text-align: center; font-size: 0.85rem; font-weight: 600; }
+    .tm-step b.zero { color: #D5D5D0; font-weight: 400; }
+    .tm-sum { text-align: center; font-size: 0.82rem; font-weight: 600; }
+    .tm-add { margin-top: 10px; background: none; border: 1px dashed #DDD; border-radius: 8px; padding: 7px 14px; font: inherit; font-size: 0.76rem; color: #888; cursor: pointer; }
+    .tm-add:hover { color: #1C1C1C; border-color: #BBB; }
+    .tm-warn { display: inline-block; margin-left: 8px; font-size: 0.7rem; background: #FFF3CD; color: #8A6500; padding: 1px 7px; border-radius: 8px; }
+    @media (max-width: 640px) {
+      .tm-row { grid-template-columns: repeat(3, 1fr) 40px; row-gap: 4px; padding: 8px 8px; }
+      .tm-row .tm-name { grid-column: 1 / -1; }
+      .tm-row.head > span:first-child, .tm-row.foot > span:first-child { display: none; }
+      .tm-step b { min-width: 24px; }
+      #cal-modal .cal-seg button, #cal-modal .inv-export { white-space: nowrap; }
+      #cal-modal .cal-seg button { padding: 4px 9px; }
+      #cal-title.tm-t { min-width: 0 !important; font-size: 0.86rem; white-space: nowrap; }
+    }
     .cal-seg { display: inline-flex; background: #F0F0EE; border-radius: 8px; padding: 2px; }
     .cal-seg button { border: none; background: none; padding: 4px 12px; font-size: 0.74rem; border-radius: 6px; cursor: pointer; color: #888; font-family: inherit; }
     .cal-seg button.on { background: white; color: #1C1C1C; font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
@@ -308,6 +347,10 @@
     .yr-card { background: #F7F6F3; border-radius: 14px; padding: 14px 8px; text-align: center; }
     .yr-label { font-size: 0.78rem; color: #999; margin-bottom: 6px; }
     .yr-value { font-size: 1.3rem; font-weight: 700; }
+    /* 客戶紀錄的三張卡：標題在上面置中、數字固定在下面，三個數字永遠對齊同一條線 */
+    #cl-body .yr-card { display: flex; flex-direction: column; }
+    #cl-body .yr-label { flex: 1; display: flex; align-items: center; justify-content: center; }
+    #cl-body .yr-value { line-height: 32px; height: 32px; }
     @media (max-width: 640px) { .yr-value { font-size: 1.08rem; } }
     .yr-sub { font-size: 0.66rem; color: #AAA; margin-top: 4px; }
     .c-income { color: #2E7D32; }
@@ -357,7 +400,7 @@
     .rv-item .rv-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #444; }
     .rv-item small { color: #AAA; font-size: 0.68rem; white-space: nowrap; }
     .rv-item b { font-weight: 600; white-space: nowrap; }
-    .b-meta { background: #F0F0F0; color: #666; }
+    .b-meta { background: #F0F0F0; color: #666; font-weight: 400; }
     /* 每個板塊一張卡片，標題放大加粗，內文行距收緊 */
     .rv-sec { border: 1px solid #E6E5E0; border-radius: 14px; padding: 16px 16px 12px; margin-top: 14px; }
     .rv-sec .bd-title { font-size: 1.05rem; font-weight: 700; margin: 0 0 12px; }
@@ -454,7 +497,13 @@
     .td:nth-child(4), .th:nth-child(4) { padding-left: 16px; }
     .td:nth-child(5), .th:nth-child(5) { padding-left: 16px; }
     .td-name { display: flex; align-items: center; gap: 7px; font-weight: 500; }
-    .td-icon { font-size: 0.85rem; opacity: 0.35; flex-shrink: 0; }
+    .td-icon { font-size: 0.85rem; flex-shrink: 0; position: relative; cursor: pointer; line-height: 1; }
+    .td-icon i { font-style: normal; opacity: 0.35; }
+    .td-icon.q-sent i, .td-icon.q-signed i { opacity: 0.75; }
+    .td-icon:hover i { opacity: 1; }
+    /* 報價單狀態：橘點＝已傳等簽回、綠勾＝客戶已簽回 */
+    .td-icon.q-sent::after { content: ''; position: absolute; right: -3px; bottom: -1px; width: 7px; height: 7px; border-radius: 50%; background: #FF9800; border: 1.5px solid #FFF; }
+    .td-icon.q-signed::after { content: '✓'; position: absolute; right: -5px; bottom: -3px; width: 11px; height: 11px; border-radius: 50%; background: #4CAF50; border: 1.5px solid #FFF; color: #FFF; font-size: 7px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
     .td-num  { font-size: 0.72rem; color: #CCC; flex-shrink: 0; }
     .td-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .td-name-edit {
@@ -464,7 +513,8 @@
       white-space: nowrap; max-width: 100%;
     }
     .td-name-edit:focus { background: #EEEEED; padding: 1px 6px; }
-    .td-date { font-size: 0.82rem; color: #666; white-space: nowrap; }
+    .td-date { font-size: 0.82rem; color: #AAA; white-space: nowrap; }
+    .ds { font-style: normal; margin: 0 0.08em; } /* 斜線左右留一點空，數字才不會擠在一起 */
     .td-note { font-size: 0.8rem; color: #AAA; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     /* Badges */
@@ -476,7 +526,7 @@
     .b-暫停{background:#F0ECFF;color:#6B3EBB}   .bd-暫停{background:#9B74D7}
     .b-終止{background:#EEEEEC;color:#767671}   .bd-終止{background:#9C9C96}
     .b-已完成{background:#E6F6EC;color:#237843}  .bd-已完成{background:#3DB660}
-    .b-pri-低{background:#E6F6EC;color:#237843}
+    .b-pri-低{background:#F0F0EE;color:#888}
     .b-pri-中{background:#FDFAEC;color:#A0780A}
     .b-pri-高{background:#FFEBEE;color:#C62828}
     .b-cat-藝術{background:#EBEBEA;color:#3A3A3A}
@@ -530,6 +580,18 @@
     .qt-view.full { position: fixed; inset: 0; z-index: 900; width: auto; max-height: none; aspect-ratio: auto; border: none; border-radius: 0; background: #1A1A1A; }
     .qt-view.full { height: auto !important; }
     .qt-view.full .qt-full-x { display: block; }
+    .qt-pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 8px; }
+    .qt-pager button { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid #E5E5E2; background: #FFF; cursor: pointer; font-size: 1.05rem; color: #444; line-height: 1; }
+    .qt-pager button:disabled { opacity: 0.3; cursor: default; }
+    .qt-pager span { font-size: 0.78rem; color: #888; min-width: 44px; text-align: center; }
+    .qt-signrow { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .qt-sign { border: 1.5px solid #E5E5E2; background: #FFF; border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 0.78rem; color: #666; cursor: pointer; }
+    .qt-sign:not(.on) { border-color: #FF9800; }
+    .qt-sign { min-width: 128px; text-align: center; }
+    .qt-sign .qt-ic { width: 0.95em; height: 0.95em; vertical-align: -0.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .qt-sign .qt-x { color: #FF9800; }
+    .qt-sign.on { background: #E8F5E9; border-color: #A5D6A7; color: #2E7D32; font-weight: 600; }
+    .qt-signrow small { color: #AAA; font-size: 0.72rem; }
     .qt-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
     .qt-inline { cursor: pointer; display: inline-flex; }
     .qt-btn { display: inline-block; background: white; border: 1.5px solid #E5E5E2; border-radius: 8px; padding: 7px 14px; font-size: 0.78rem; color: #444; font-family: inherit; cursor: pointer; text-decoration: none; }
@@ -537,7 +599,7 @@
     .qt-del { color: #C62828; margin-left: auto; }
     /* 電腦版：視窗盡量用滿螢幕高度，預覽區是直式 A4 的比例（寬:高 = 1:1.414），整頁一次看完不用捲 */
     @media (min-width: 601px) {
-      #qt-modal { --qt-h: calc(100vh - 24px - 218px); }
+      #qt-modal { --qt-h: calc(100vh - 24px - 218px - var(--qt-extra, 0px)); }
       #qt-modal .modal-sheet { width: auto; max-width: calc(100vw - 32px); max-height: calc(100vh - 24px); }
       #qt-body { width: max(calc(var(--qt-h) / 1.414), 420px); max-width: 100%; }
       .qt-frame { height: var(--qt-h); }
@@ -624,13 +686,13 @@
 
     .prop-row { display: flex; align-items: center; padding: 5px 0; border-bottom: 1px solid #F5F5F2; min-height: 34px; }
     .prop-row:last-child { border-bottom: none; }
-    .prop-label { font-size: 0.83rem; color: #AAA; width: 106px; flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
+    .prop-label { font-size: 0.83rem; color: #AAA; width: 98px; flex-shrink: 0; display: flex; align-items: center; gap: 5px; }
     .prop-value { font-size: 0.83rem; flex: 1; }
     .prop-plain { font-size: 0.83rem; color: #1A1A1A; }
     .prop-input { border: none; background: none; font-size: 0.83rem; color: #1A1A1A; font-family: inherit; outline: none; width: 100%; padding: 3px 6px; margin-left: -6px; border-radius: 4px; cursor: text; }
     /* 已收金額、收款日期兩列：左欄頭款、右欄尾款，上下對齊；手機放不下就換行 */
     .pay-row { display: flex; align-items: center; gap: 4px 10px; flex-wrap: wrap; }
-    .pay-col { width: 176px; flex-shrink: 0; }
+    .pay-col { width: 156px; flex-shrink: 0; }
     .prop-input:hover { background: #F7F6F3; }
     .prop-input:focus { background: #EEEEED; }
     .prop-input::placeholder { color: #DDD; opacity: 1; }
@@ -750,6 +812,11 @@
       /* 欄位名稱欄縮窄一點，日期起訖才不會折成兩行；頭款、尾款上下排 */
       .prop-label { width: 84px; }
       .pay-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+      /* 客戶那一列在手機上維持一行：客戶、窗口平分寬度，最右邊是客戶紀錄 */
+      .pay-row.cl-row { flex-direction: row; align-items: center; gap: 8px; flex-wrap: nowrap; }
+      .cl-row .pay-col { flex: 1 1 0; min-width: 0; }
+      .cl-row > div:nth-child(2) { flex: 1 1 0 !important; }
+      .cl-row .cl-link { margin: -6px 0; padding: 9px 0 9px 4px; }
       .pay-col { width: auto; }
       .pay-date { flex: none !important; }
       .pay-date.filled::before { content: attr(data-l); color: #AAA; margin-right: 8px; }
@@ -800,6 +867,39 @@
     .ad-m-l { font-size: 0.74rem; color: #666; }
     .ad-m-v { font-size: 1.15rem; font-weight: 700; margin: 4px 0 2px; }
     .ad-m-s { font-size: 0.64rem; color: #AAA; line-height: 1.45; }
+    .ad-m.okr { cursor: pointer; transition: background 0.15s; }
+    .ad-m.okr:hover { background: #F3F2EE; }
+    .ad-m.okr.empty { border-left-style: dashed; }
+    /* OKR 設定視窗 */
+    #okr-modal { z-index: 620; } /* 從年度稽核裡打開，要蓋在它上面 */
+    #okr-modal .modal-sheet { max-width: 760px; }
+    .okr-obj { width: 100%; font: inherit; font-size: 0.9rem; padding: 9px 12px; border: 1.5px solid #E8E8E4; border-radius: 10px; margin-bottom: 14px; }
+    .okr-tbl { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    .okr-tbl th { font-weight: 500; color: #AAA; font-size: 0.68rem; text-align: left; padding: 0 6px 6px; border-bottom: 1px solid #EEE; white-space: nowrap; }
+    .okr-tbl td { padding: 6px; border-bottom: 1px solid #F3F3F0; vertical-align: middle; }
+    .okr-tbl input, .okr-tbl select { width: 100%; font: inherit; font-size: 0.8rem; padding: 6px 8px; border: 1.5px solid #EEEDE9; border-radius: 8px; background: white; }
+    .okr-tbl input:focus, .okr-tbl select:focus { border-color: #999; outline: none; }
+    .okr-tbl .num { width: 96px; text-align: right; }
+    .okr-auto { display: block; text-align: right; padding: 6px 8px; color: #555; white-space: nowrap; }
+    .okr-auto small { display: block; font-size: 0.6rem; color: #AAA; }
+    .okr-pct { text-align: right; font-weight: 700; white-space: nowrap; width: 54px; }
+    .okr-pct.good { color: #2E7D32; } .okr-pct.warn { color: #B86200; } .okr-pct.bad { color: #C62828; }
+    .okr-del { background: none; border: none; color: #CCC; cursor: pointer; font-size: 0.85rem; padding: 4px; }
+    .okr-del:hover { color: #C62828; }
+    .okr-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 10px; flex-wrap: wrap; }
+    .okr-tip { font-size: 0.7rem; color: #AAA; line-height: 1.6; margin-top: 12px; }
+    @media (max-width: 640px) {
+      .okr-tbl thead { display: none; }
+      .okr-tbl tr { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px 0; border-bottom: 1px solid #EEE; }
+      .okr-tbl td { border: none; padding: 0; }
+      .okr-tbl tr { position: relative; }
+      .okr-tbl td.okr-n { grid-column: 1 / -1; padding-right: 30px; }
+      .okr-tbl td.okr-d { position: absolute; top: 24px; right: 0; width: auto !important; }
+      .okr-auto { text-align: left; padding-left: 2px; }
+      .okr-tbl td.okr-pct { text-align: left; font-size: 1rem; }
+      .okr-tbl .num { width: 100%; }
+      .okr-tbl td[data-l]::before { content: attr(data-l); display: block; font-size: 0.62rem; color: #AAA; margin-bottom: 2px; }
+    }
     .ad-light { font-size: 0.62rem; font-weight: 700; padding: 1px 7px; border-radius: 9px; white-space: nowrap; background: #EEE; color: #888; }
     .ad-light.good { background: #E3F4E5; color: #2E7D32; } .ad-light.warn { background: #FFF1DC; color: #B86200; } .ad-light.bad { background: #FDE4E4; color: #C62828; }
     .ad-scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px; }
@@ -807,6 +907,10 @@
     .ad-table th { font-weight: 500; color: #AAA; font-size: 0.66rem; text-align: right; padding: 0 8px 7px; white-space: nowrap; border-bottom: 1px solid #EEE; }
     .ad-table td { padding: 8px; border-top: 1px solid #F3F3F0; text-align: right; white-space: nowrap; vertical-align: middle; }
     .ad-table th.l, .ad-table td.l { text-align: left; }
+    /* 標題列往下滑時固定在畫面上方：寬螢幕跟著整個視窗捲動；窄螢幕表格本身可以上下左右捲 */
+    #ad-body .ad-table th { position: sticky; z-index: 2; background: white; padding-top: 8px; box-shadow: 0 1px 0 #EEE; }
+    @media (min-width: 1000px) { #ad-body .ad-scroll { overflow: visible; } #ad-body .ad-table th { top: -22px; } }
+    @media (max-width: 999px) { #ad-body .ad-scroll { max-height: 72vh; overflow: auto; } #ad-body .ad-table th { top: 0; } }
     .ad-table td.ad-name { white-space: normal; min-width: 170px; max-width: 260px; }
     .ad-table td.ad-name b { font-weight: 600; display: block; }
     .ad-table td.ad-name small { color: #AAA; font-size: 0.66rem; }
@@ -814,7 +918,11 @@
     .ad-table tr.ad-row:hover td { background: #FAFAF7; }
     .ad-table tr.ad-cat td { background: #F7F6F3; font-weight: 700; font-size: 0.8rem; border-top: none; }
     .ad-table tr.ad-cat td small { font-weight: 500; color: #999; font-size: 0.68rem; margin-left: 6px; }
-    .ad-table tr.ad-sub td { font-weight: 600; color: #555; border-top: 1px solid #E6E6E2; background: #FCFCFA; }
+    /* 小計：白底、虛線、字小一點偏灰，看起來是「上面那組的結尾」；類別標題：上面空一段、左邊深色粗線，看起來是「新的一組開始」 */
+    .ad-table tr.ad-sub td { font-weight: 600; color: #888; font-size: 0.72rem; border-top: 1px dashed #DDDDD8; background: white; padding-bottom: 12px; }
+    .ad-table tr.ad-cat td { border-top: 22px solid white; padding-top: 10px; padding-bottom: 10px; }
+    .ad-table tr.ad-cat td:first-child { box-shadow: inset 3px 0 0 #1C1C1C; }
+    .ad-table tr:first-child + tr.ad-cat td { border-top: none; } /* 第一組緊接標題列，不用空一段 */
     .ad-table .ad-est { color: #BBB; }
     .ad-table .pos { color: #2E7D32; font-weight: 600; } .ad-table .neg { color: #C62828; font-weight: 600; } .ad-table .mid { color: #E67E00; font-weight: 600; }
     .ad-st { display: inline-block; font-size: 0.64rem; padding: 2px 7px; border-radius: 9px; background: #F0F0EC; color: #666; }
@@ -827,7 +935,8 @@
     .ad-tag.warn { background: #FFF1DC; color: #B86200; } .ad-tag.good { background: #E3F4E5; color: #2E7D32; }
     .ad-memo { font-size: 0.66rem; color: #777; margin-top: 3px; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: pre-line; }
     .ad-memo.full { display: block; -webkit-line-clamp: unset; } .ad-tag.bad { background: #FDE4E4; color: #C62828; } .ad-tag.lost { background: #EEE; color: #777; }
-    .ad-note { border: 1px solid transparent !important; background: transparent !important; padding: 4px 6px !important; font-size: 0.72rem !important; min-width: 150px; border-radius: 6px !important; }
+    .ad-note { display: block; width: 220px; min-height: 26px; resize: none; overflow: hidden; white-space: pre-wrap; word-break: break-all; line-height: 1.55; font-family: inherit; color: #444; border: 1px solid transparent !important; background: transparent !important; padding: 4px 6px !important; font-size: 0.72rem !important; border-radius: 6px !important; }
+    td.ad-note-td { white-space: normal; vertical-align: middle; }
     .ad-note:hover { border-color: #E5E5E5 !important; }
     .ad-note:focus { border-color: #999 !important; background: white !important; }
     .ad-note-p { font-size: 0.7rem; color: #555; white-space: normal; min-width: 120px; text-align: left; }
@@ -879,6 +988,10 @@
     body.ven-mode #app-wrap, body.ven-mode .fin-wrap, body.ven-mode .proj-only, body.ven-mode .fin-only, body.ven-mode #undo-btn, body.ven-mode #fin-undo, body.ven-mode .year-select { display: none !important; }
     body:not(.ven-mode) .ven-only { display: none !important; }
     /* 名冊：電腦每個分類一欄、往下排；每張卡片同樣大小，只有店名＋一行小字 */
+    .ven-newcat { display: flex; gap: 6px; align-items: center; }
+    .ven-newcat input { flex: 1; min-width: 0; border: 1px solid #E5E5E2 !important; }
+    .ven-newcat button { border: none; background: #1A1A1A; color: #FFF; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 0.78rem; cursor: pointer; white-space: nowrap; }
+    .ven-newcat button.x { background: none; color: #999; padding: 6px 4px; }
     .ven-cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(158px, 1fr); gap: 12px; overflow-x: auto; padding-bottom: 8px; align-items: start; }
     .ven-col-t { font-size: 1rem; font-weight: 700; margin: 0 0 10px 2px; white-space: nowrap; }
     .ven-col-t small, .ven-acc-t small { font-weight: 500; color: #AAA; font-size: 0.85em; margin-left: 6px; }
@@ -1056,7 +1169,7 @@
     <div class="fgrid3">
       <div class="fg" style="margin-bottom:0"><span class="fl">類別</span><select id="m-category"><option>藝術</option><option>設計</option><option>空間</option><option>其他</option></select></div>
       <div class="fg" style="margin-bottom:0"><span class="fl">狀態</span><select id="m-status"><option>接洽中</option><option>進行中</option><option>暫停</option><option>終止</option><option>已完成</option></select></div>
-      <div class="fg" style="margin-bottom:0"><span class="fl">優先級</span><select id="m-priority"><option>低</option><option selected>中</option><option>高</option></select></div>
+      <div class="fg" style="margin-bottom:0"><span class="fl">優先級</span><select id="m-priority"><option>低</option><option selected>中</option><option value="高">急</option></select></div>
     </div>
 
     <div style="height:10px"></div>
@@ -1137,6 +1250,12 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="okr-modal" onclick="if(event.target===this)closeOkr()">
+  <div class="modal-sheet">
+    <div class="modal-hd"><div class="modal-ttl" id="okr-title">OKR</div><button class="btn-x" onclick="closeOkr()">✕</button></div>
+    <div id="okr-body"></div>
+  </div>
+</div>
 <div class="modal-overlay" id="ad-modal" onclick="if(event.target===this)closeAudit()">
   <div class="modal-sheet">
     <div class="modal-hd"><div class="modal-ttl">年度稽核</div><div class="ad-tools"><select id="ad-year" onchange="renderAudit()"></select><button type="button" class="btn-year" style="padding:4px 10px;font-size:0.74rem" onclick="openAuditWindow()" title="開新視窗，可列印或存 PDF">列印</button><button type="button" class="btn-year ad-export" style="padding:4px 10px;font-size:0.74rem" onclick="event.stopPropagation();openAuditExportMenu(this)" title="匯出成文字檔，貼給 Claude 做年度職涯分析">匯出給 Claude ▾</button><button class="btn-x" onclick="closeAudit()">✕</button></div></div>
@@ -1154,7 +1273,7 @@
         <button class="inv-export" onclick="calToday()">今天</button>
       </div>
       <div style="display:flex;align-items:center;gap:8px">
-        <div class="cal-seg"><button id="cal-seg-month" onclick="calSetMode('month')">月</button><button id="cal-seg-year" onclick="calSetMode('year')">年</button></div>
+        <div class="cal-seg"><button id="cal-seg-month" onclick="calSetMode('month')">月</button><button id="cal-seg-year" onclick="calSetMode('year')">年</button><button id="cal-seg-time" onclick="calSetMode('time')">工時</button></div>
         <button class="btn-x" onclick="closeCalendar()">✕</button>
       </div>
     </div>
@@ -1164,6 +1283,7 @@
       <div id="cal-list"></div>
     </div>
     <div id="cal-year-wrap" style="display:none"></div>
+    <div id="cal-time-wrap" style="display:none"></div>
   </div>
 </div>
 
@@ -1356,6 +1476,9 @@
   }
   function esc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function fmtDate(d) { if(!d)return''; const[y,m,day]=d.split('-'); return `${y}年${+m}月${+day}日`; }
+  // 專案列表的日期欄用短格式 2026/5/5，比較省空間
+  // 第二個參數是起始日期：跟它同一年就不寫年份（2026/5/5 → 10/12）
+  function fmtSlash(d, ref) { if(!d)return''; const[y,m,day]=d.split('-'); const sl = '<i class="ds">/</i>'; return ref && ref.slice(0,4)===y ? `${+m}${sl}${+day}` : `${y}${sl}${+m}${sl}${+day}`; }
   // 起訖同一年時，結束日期不重複寫年份（手機上才放得進一行）
   function fmtDateShort(d, ref) { if(!d)return''; const[y,m,day]=d.split('-'); return ref && ref.slice(0,4)===y ? `${+m}月${+day}日` : fmtDate(d); }
   // 日均收入：（報價 − 成本）÷ 專案天數（起訖日期含頭尾），在所有算得出來的專案中排名
@@ -1383,7 +1506,8 @@
     const rank = 1 + pool.filter(x => caseDaily(x) > caseDaily(c)).length;
     const cls = daily >= DAILY_GOOD ? 'pos' : 'neg';
     const rankLine = pool.length < 2 ? '' : `${pool.length} 個專案中第 ${rank} 名`;
-    return `<div class="month-avg">${profitLine}共 ${days} 天・${cost?'未稅扣成本後':'未稅'}日均收入<b class="${cls}">${money(daily)}／天</b>${rankLine}</div>`;
+    const rd = realDaily(c), real = rd == null ? '' : `<br>依實際工時 ${fmtDays(caseTime(c).total)} 天・真實日均<b class="${rd >= DAILY_GOOD ? 'pos' : 'neg'}">${money(Math.round(rd))}／天</b>`;
+    return `<div class="month-avg">${profitLine}共 ${days} 天・${cost?'未稅扣成本後':'未稅'}日均收入<b class="${cls}">${money(daily)}／天</b>${rankLine}${real}</div>`;
   }
   // 舊資料存的是「已收訂金」，一律顯示成「已收頭款」
   function payLabel(v) { return v === '已收訂金' ? '已收頭款' : v; }
@@ -1586,8 +1710,10 @@
     {value:'終止',  cls:'b-終止',  dot:'bd-終止',  label:'終止'},
     {value:'已完成',cls:'b-已完成',dot:'bd-已完成',label:'已完成'},
   ];
+  // 優先級資料照舊存「高」，畫面上顯示成「急」
+  const priLabel = v => v === '高' ? '急' : v;
   const PRIORITY_DD_ITEMS = [
-    {header:'優先級'},{value:'低',cls:'b-pri-低',label:'低'},{value:'中',cls:'b-pri-中',label:'中'},{value:'高',cls:'b-pri-高',label:'高'},
+    {header:'優先級'},{value:'低',cls:'b-pri-低',label:'低'},{value:'中',cls:'b-pri-中',label:'中'},{value:'高',cls:'b-pri-高',label:'急'},
   ];
   const CAT_DD_ITEMS = [
     {header:'類別'},{value:'藝術',cls:'b-cat-藝術 cat-tag',label:'藝術'},{value:'設計',cls:'b-cat-設計 cat-tag',label:'設計'},
@@ -1653,6 +1779,7 @@
     }
     Object.assign(c, patch); saveLocal(); renderAll();
     if (viewingId===id) renderPanel();
+    if (field === 'status' && value === '終止' && !caseMeta(c).lost) setTimeout(() => askLostReason(id), 120);
     if (db) { setSyncDot('loading'); try { const{error}=await db.from('cases').update(patch).eq('id',id); setSyncDot(error?'err':'ok'); } catch(e){setSyncDot('err');} }
   }
 
@@ -1660,8 +1787,8 @@
   async function duplicateCase(id) {
     const src = cases.find(x=>x.id===id); if (!src) return;
     const now = Date.now();
-    const items = parseTasks(src.tasks).filter(t => t.type !== 'payment' && t.type !== 'quote' && t.type !== 'audit' && t.type !== 'memo').map((t,i) =>
-      t.type ? { ...t, ...(t.id ? { id: String(now+i+1) } : {}), ...(t.type === 'meta' ? { lost: '', got: '' } : {}), ...(t.type === 'cost' ? { date: '', status: '未付款' } : {}) }
+    const items = parseTasks(src.tasks).filter(t => t.type !== 'payment' && t.type !== 'quote' && t.type !== 'audit' && t.type !== 'memo' && t.type !== 'time').map((t,i) =>
+      t.type ? { ...t, ...(t.id ? { id: String(now+i+1) } : {}), ...(t.type === 'meta' ? { lost: '', got: '', signed: '' } : {}), ...(t.type === 'cost' ? { date: '', status: '未付款' } : {}) }
              : { ...t, id: String(now+i+1), status: '未開始', date: '', note: '' });
     const data = {
       id: String(now), created_at: new Date().toISOString(),
@@ -1680,7 +1807,7 @@
 
   // ── 時程（月／年檢視）：只放還沒結束的專案（已完成、終止不顯示），依起訖日期畫成橫條，Deadline 以紅字標在當天 ──
   let calYM = null; // { y, m }，m 從 0 起算
-  let calMode = 'month'; // 'month'＝單月格子；'year'＝整年時間軸
+  let calMode = 'month'; // 'month'＝單月格子；'year'＝整年時間軸；'time'＝一週的工時
   function calSetMode(mode) { calMode = mode; renderCalendar(); }
   const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   function openCalendar() {
@@ -1690,15 +1817,27 @@
     document.getElementById('cal-modal').classList.add('open');
   }
   function closeCalendar() { document.getElementById('cal-modal').classList.remove('open'); }
-  function calShift(n) { const d = calMode === 'year' ? new Date(calYM.y + n, calYM.m, 1) : new Date(calYM.y, calYM.m + n, 1); calYM = { y: d.getFullYear(), m: d.getMonth() }; renderCalendar(); }
-  function calToday() { const t = new Date(); calYM = { y: t.getFullYear(), m: t.getMonth() }; renderCalendar(); }
+  function calShift(n) { if (calMode === 'time') { calWeek = addDaysIso(calWeek, 7 * n); renderCalendar(); return; } const d = calMode === 'year' ? new Date(calYM.y + n, calYM.m, 1) : new Date(calYM.y, calYM.m + n, 1); calYM = { y: d.getFullYear(), m: d.getMonth() }; renderCalendar(); }
+  function calToday() { const t = new Date(); calYM = { y: t.getFullYear(), m: t.getMonth() }; calWeek = weekStart(iso(t)); renderCalendar(); }
   function calOpenCase(id) {
     const c = cases.find(x=>x.id===id); if (!c) return;
     closeCalendar();
     if (!inViewYear(c)) viewYear = caseYear(c);
     if (viewingId !== id) openPanel(id); else renderAll();
   }
-  function calActive(c) { return c.status !== '終止' && c.status !== '已完成'; }
+  // 點月曆上的「交」：打開案子、捲到那個階段項目（或 Deadline）並閃一下
+  function calOpenDue(id, tid) {
+    calOpenCase(id);
+    setTimeout(() => {
+      const box = document.getElementById('panel-scroll');
+      const el = tid ? box.querySelector(`.task-row[data-tid="${CSS.escape(tid)}"]`) : box.querySelector('[data-due="deadline"]')?.closest('.prop-row');
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      el.classList.remove('due-flash'); void el.offsetWidth; el.classList.add('due-flash');
+    }, 350);
+  }
+  // 時程只排「進行中」的案子；接洽中、暫停的還沒啟動，終止、已完成的已經結束，都不放
+  function calActive(c) { return c.status === '進行中'; }
   // 專案在時程上的起點：開始日期 → 沒有就用結束日期 → 再沒有就用 Deadline（只知道交期的接洽中案件也排得上去）
   function calStart(c) { return c.start_date || c.end_date || c.deadline || ''; }
   function calSpans() {
@@ -1709,6 +1848,85 @@
   // 同時進行的專案數：固定 7 階紅色，1 件最淺、7 件以上最深（不隨當年最忙的月份變動）
   const LOAD_COLORS = ['#E8C4C0','#DDA39E','#CF7F7A','#C55F58','#BC403D','#942B3A','#6E2147'];
   // 點「+N」：列出那一天所有進行中的專案（含格子裡放不下的），點一下打開該專案
+  // 月曆每個案子一個固定顏色（柔和色），依案子編號挑；同一個畫面裡撞色就往下一個顏色挪
+  const CAL_COLORS = [['#F3E7C6','#6E5510'],['#DCE8F2','#2F5D7E'],['#E6DDF0','#5B4580'],['#DCEBDD','#36693D'],['#F5DDD6','#8A4330'],['#D9ECEA','#2E6A64'],['#F2E2EC','#7D3D63'],['#E5E2D8','#57534A']];
+  function calColors(spans) {
+    const out = new Map(), used = new Set();
+    const hash = id => [...String(id)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % CAL_COLORS.length;
+    spans.forEach(p => {
+      let k = hash(p.c.id);
+      for (let t = 0; t < CAL_COLORS.length && used.has(k); t++) k = (k + 1) % CAL_COLORS.length;
+      used.add(k); if (used.size >= CAL_COLORS.length) used.clear();
+      out.set(p.c.id, CAL_COLORS[k]);
+    });
+    return out;
+  }
+  // 延續到下一週時只寫短名：去掉前面的編號、只留「｜」前面那段
+  function calShort(name) {
+    const n = String(name || '').replace(/^[\d-]+\s*/, '');
+    return (n.split(/[｜|]/)[0] || n).trim();
+  }
+  // ── 工時：每個案子每週三類各記幾天（半天為單位），存在 tasks 裡 { type:'time', week:那週星期日, kind, days } ──
+  const TIME_KINDS = [['create', '創作'], ['comm', '溝通修改'], ['site', '交通現場']];
+  const addDaysIso = (ds, n) => { const d = new Date(ds + 'T00:00:00'); d.setDate(d.getDate() + n); return iso(d); };
+  const weekStart = ds => { const d = new Date(ds + 'T00:00:00'); d.setDate(d.getDate() - d.getDay()); return iso(d); };
+  let calWeek = weekStart(iso(new Date())), timeExtra = new Set();
+  const fmtDays = n => !n ? '0' : n % 1 ? (n < 1 ? '½' : Math.floor(n) + '½') : String(n);
+  function caseTime(c) {
+    const t = { create: 0, comm: 0, site: 0 };
+    parseTasks(c.tasks).filter(x => x.type === 'time').forEach(x => { t[x.kind] = (t[x.kind] || 0) + (Number(x.days) || 0); });
+    t.total = t.create + t.comm + t.site;
+    return t;
+  }
+  const weekTime = (c, wk, kind) => Number((parseTasks(c.tasks).find(x => x.type === 'time' && x.week === wk && x.kind === kind) || {}).days) || 0;
+  // 真實日均：（未稅 − 成本）÷ 實際工時天數；沒記工時就是 null
+  function realDaily(c) { const t = caseTime(c).total; return t ? (netQuote(c) - costTotal(c)) / t : null; }
+  // 溝通修改佔總工時超過 30% → 黃燈，代表下次報價要寫明修改次數
+  const commHeavy = t => t.total >= 1 && t.comm / t.total > 0.3;
+  function timeStep(id, kind, d) {
+    const c = cases.find(x => x.id === id); if (!c) return;
+    const v = Math.max(0, weekTime(c, calWeek, kind) + d);
+    const rest = parseTasks(c.tasks).filter(x => !(x.type === 'time' && x.week === calWeek && x.kind === kind));
+    c.tasks = JSON.stringify(v ? [...rest, { type: 'time', week: calWeek, kind, days: v }] : rest);
+    syncTasks(c); renderTimeView();
+    if (viewingId === id) renderPanel();
+  }
+  function timeAddCase(anchor) {
+    const shown = new Set(timeRows().map(c => c.id));
+    const list = cases.filter(c => !shown.has(c.id) && c.status !== '終止').sort((a, b) => (b.start_date || b.created_at || '').localeCompare(a.start_date || a.created_at || ''));
+    if (!list.length) { showToast('沒有其他案子了'); return; }
+    showInlineDD(anchor, [{ header: '加入這週的工時' }, ...list.slice(0, 40).map(c => ({ value: c.id, cls: '', label: esc(c.name) }))], id => { timeExtra.add(id); renderTimeView(); });
+  }
+  // 這週要列的案子：這週有進行的（跟時程同一批）＋這週已經記過工時的＋手動加進來的
+  function timeRows() {
+    const we = addDaysIso(calWeek, 6);
+    const ids = new Set(calSpans().filter(p => p.s <= we && p.e >= calWeek).map(p => p.c.id));
+    cases.forEach(c => { if (parseTasks(c.tasks).some(x => x.type === 'time' && x.week === calWeek) || timeExtra.has(c.id)) ids.add(c.id); });
+    return cases.filter(c => ids.has(c.id)).sort((a, b) => (calStart(a) || '9').localeCompare(calStart(b) || '9'));
+  }
+  function renderTimeView() {
+    const we = addDaysIso(calWeek, 6), md = s => `${+s.slice(5,7)}/${+s.slice(8,10)}`;
+    const tt = document.getElementById('cal-title'); tt.textContent = `${md(calWeek)}–${md(we)}`; tt.classList.add('tm-t');
+    const rows = timeRows(), sum = { create: 0, comm: 0, site: 0 };
+    const body = rows.map(c => {
+      const cells = TIME_KINDS.map(([k]) => { const v = weekTime(c, calWeek, k); sum[k] += v;
+        return `<span class="tm-step"><button onclick="timeStep('${c.id}','${k}',-0.5)" aria-label="減半天">−</button><b class="${v ? '' : 'zero'}">${fmtDays(v)}</b><button onclick="timeStep('${c.id}','${k}',0.5)" aria-label="加半天">＋</button></span>`; }).join('');
+      const tot = TIME_KINDS.reduce((t, [k]) => t + weekTime(c, calWeek, k), 0);
+      return `<div class="tm-row"><span class="tm-name" title="打開這個案子" onclick="calOpenCase('${c.id}')">${esc(c.name)}${c.status !== '進行中' ? `<small>${c.status}</small>` : ''}</span>${cells}<span class="tm-sum">${tot ? fmtDays(tot) : ''}</span></div>`;
+    }).join('');
+    const all = sum.create + sum.comm + sum.site;
+    document.getElementById('cal-time-wrap').innerHTML = `
+      <div class="tm-tip">這週每個案子花了幾天？點 ＋ 一次加半天。<b>1–4 小時算半天、超過 4 小時算 1 天</b>，不滿 1 小時不用記；零碎的 LINE 溝通估個總數就好。每週五補記一次就可以。</div>
+      <div class="tm-grid">
+        <div class="tm-row head"><span style="text-align:left">案子</span>${TIME_KINDS.map(([, l]) => `<span>${l}</span>`).join('')}<span>小計</span></div>
+        ${body || '<div class="empty" style="padding:16px 0">這週沒有進行中的案子，可以按下面「＋ 加其他案子」</div>'}
+        ${rows.length ? `<div class="tm-row foot"><span style="text-align:left">這週合計</span>${TIME_KINDS.map(([k]) => `<span>${fmtDays(sum[k])}</span>`).join('')}<span>${fmtDays(all)} 天</span></div>` : ''}
+      </div>
+      <button class="tm-add" onclick="timeAddCase(this)">＋ 加其他案子（互惠、接洽中、自己的案子也可以記）</button>`;
+  }
+  function openTimeFor(id) {
+    openCalendar(); calMode = 'time'; calWeek = weekStart(iso(new Date())); timeExtra.add(id); renderCalendar();
+  }
   function showDayProjects(anchor, ds) {
     const list = calSpans().filter(p => p.s <= ds && p.e >= ds).sort((a,b) => a.s.localeCompare(b.s));
     showInlineDD(anchor, [{ header: `${+ds.slice(5,7)}月${+ds.slice(8,10)}日・${list.length} 個專案` },
@@ -1741,16 +1959,20 @@
       <div class="yv-row"><div></div><div class="yv-months">${mDays.map((d,i)=>`<span class="${i===thisM?'now':''}" style="flex:${d}">${i+1}月</span>`).join('')}</div></div>
       <div class="yv-row"><div class="yv-head-label">同時進行的專案數</div><div class="yv-load">${load.map((n,i)=>`<span class="${n===0?'free':''}" style="flex:${mDays[i]};background:${LOAD_COLORS[Math.min(n,7)-1]||'none'};color:#FFF;font-weight:600;text-shadow:0 0 2px rgba(110,30,40,0.4)">${n===0?'空':n}</span>`).join('')}</div></div>
       <div class="yv-body">${rows || '<div class="empty" style="padding:16px 0">這一年沒有排專案</div>'}</div>
-      <div class="yv-legend">${['進行中','接洽中','暫停'].map(st=>`<span><i class="b-${st}"></i>${st}</span>`).join('')}<span><i style="width:1.5px;height:12px;border-radius:0;background:#E53935"></i>今天</span></div>
+      <div class="yv-legend">${['進行中'].map(st=>`<span><i class="b-${st}"></i>${st}</span>`).join('')}<span><i style="width:1.5px;height:12px;border-radius:0;background:#E53935"></i>今天</span></div>
       <div class="yr-note" style="margin-top:8px">${spans.length ? (free.length ? `沒有排專案的月份：${free.join('、')}。` : '每個月都有專案在進行。') : ''}${undated ? `另有 ${undated} 個專案沒有填日期，排不進時程。` : ''}</div>
     </div>`;
   }
   function renderCalendar() {
     document.getElementById('cal-seg-month').classList.toggle('on', calMode === 'month');
     document.getElementById('cal-seg-year').classList.toggle('on', calMode === 'year');
+    document.getElementById('cal-seg-time').classList.toggle('on', calMode === 'time');
     document.getElementById('cal-month-wrap').style.display = calMode === 'month' ? '' : 'none';
     document.getElementById('cal-year-wrap').style.display = calMode === 'year' ? '' : 'none';
+    document.getElementById('cal-time-wrap').style.display = calMode === 'time' ? '' : 'none';
     if (calMode === 'year') { renderYearView(); return; }
+    document.getElementById('cal-title').classList.remove('tm-t');
+    if (calMode === 'time') { renderTimeView(); return; }
     const { y, m } = calYM;
     document.getElementById('cal-title').textContent = `${y}年${m+1}月`;
     const first = new Date(y, m, 1), gridStart = new Date(y, m, 1 - first.getDay());
@@ -1761,17 +1983,25 @@
     const spans = calSpans()
       .filter(p => p.s <= to && p.e >= from)
       .sort((a,b) => a.s.localeCompare(b.s) || b.e.localeCompare(a.e));
-    // 排車道：一週一週排（同一週內橫條會連起來，換週可以換列），長的專案優先佔上面的列，
-    // 這樣前面幾天空出來的位置下一週就能補上，不會整個月都被擠到「+N」裡
+    // 排車道：先替整個畫面排一個固定的上下順序（早開始的在上面），每一週再照這個順序往上補位。
+    // 這樣同一個案子每週的相對位置都一樣，不會這週在上、下週跑到下面；結束的案子空出來的列也能補上
+    const order = new Map(), gEnd = [];
+    spans.forEach(p => { let l = gEnd.findIndex(e => e < p.s); if (l === -1) l = gEnd.length; gEnd[l] = p.e; order.set(p.c.id, l); });
+    const colors = calColors(spans);
     const weekLanes = Array.from({ length: weeks }, (_, w) => {
       const wFrom = iso(days[w*7]), wTo = iso(days[w*7+6]), laneEnd = [], map = new Map();
       spans.filter(p => p.s <= wTo && p.e >= wFrom)
-        .sort((a,b) => (a.s < wFrom ? wFrom : a.s).localeCompare(b.s < wFrom ? wFrom : b.s) || b.e.localeCompare(a.e))
+        .sort((a,b) => order.get(a.c.id) - order.get(b.c.id) || a.s.localeCompare(b.s))
         .forEach(p => { const st = p.s < wFrom ? wFrom : p.s; let l = laneEnd.findIndex(e => e < st); if (l === -1) l = laneEnd.length; laneEnd[l] = p.e; map.set(p.c.id, l); });
       return map;
     });
     const MAX = window.innerWidth <= 640 ? 2 : 3;
-    const deadlines = cases.filter(c => c.deadline && c.status !== '終止' && c.status !== '已完成');
+    // 要交件的日子：Deadline，加上「階段項目」填的交付日期（已完成的項目也標，但淡一點）
+    const dues = [];
+    cases.filter(calActive).forEach(c => {
+      if (c.deadline) dues.push({ c, ds: c.deadline, what: 'Deadline', done: false, tid: '' });
+      parseTasks(c.tasks).filter(t => !t.type && t.date).forEach(t => dues.push({ c, ds: t.date, what: t.name || '階段項目', done: t.status === '已完成', tid: t.id || '' }));
+    });
     document.getElementById('tl-grid').innerHTML = days.map((d, i) => {
       const ds = iso(d), wl = weekLanes[Math.floor(i/7)];
       const act = spans.filter(p => p.s <= ds && p.e >= ds).map(p => ({ ...p, lane: wl.get(p.c.id) }));
@@ -1781,13 +2011,20 @@
       for (let l = 0; l < lanes; l++) {
         const p = act.find(x => x.lane === l);
         if (!p) { bars += '<div class="calv-bar gap"></div>'; continue; }
-        const isS = p.s === ds, isE = p.e === ds, label = isS || d.getDay() === 0 || i === 0;
-        bars += `<div class="calv-bar b-${p.c.status}${isS?' s':''}${isE?' e':''}${label?' lbl':''}" title="${esc(p.c.name).replace(/"/g,'&quot;')}" onclick="calOpenCase('${p.c.id}')">${label ? esc(p.c.name) : ''}</div>`;
+        // 開始那天寫完整名稱；每週第一天只寫淡淡的短名；Deadline 那天右邊一個深色圓圈寫「交」
+        const isS = p.s === ds, isE = p.e === ds, cont = !isS && (d.getDay() === 0 || i === 0), label = isS || cont;
+        const [bg, fg] = colors.get(p.c.id), due = dues.filter(x => x.c.id === p.c.id && x.ds === ds);
+        // 同一天有好幾個要交的，點下去先跳到還沒完成的那一個
+        const go = due.find(x => !x.done) || due[0];
+        const dlDot = due.length ? `<i class="calv-dlx${due.every(x => x.done) ? ' done' : ''}" style="background:${fg}" title="這天要交：${due.map(x => esc(x.what).replace(/"/g,'&quot;')).join('、')}（點一下看）" onclick="event.stopPropagation();calOpenDue('${p.c.id}','${esc(go.tid)}')">交</i>` : '';
+        const text = isS ? esc(p.c.name) : cont ? `<span class="calv-cont">${esc(calShort(p.c.name))} …</span>` : '';
+        bars += `<div class="calv-bar${isS?' s':''}${isE?' e':''}${label?' lbl':''}" style="background:${bg};color:${fg}" title="${esc(p.c.name).replace(/"/g,'&quot;')}" onclick="calOpenCase('${p.c.id}')">${text}${dlDot}</div>`;
       }
       const hidden = act.filter(p => p.lane >= MAX).length;
       // 格子高度固定：橫條一列約 19px、Deadline 一行約 14px，放不下的收成「另 N 個」
       // 已經用橫條標在這天的專案（只填了 Deadline 的那種）不再重複列一次
-      const dls = deadlines.filter(c => c.deadline === ds && !act.some(p => p.c.id === c.id && p.s === ds && p.e === ds));
+      // 橫條上已經有「交」的不再列一次；同一個案子同一天只列一次
+      const dls = [...new Map(dues.filter(x => x.ds === ds && !act.some(p => p.c.id === x.c.id && p.lane < MAX)).map(x => [x.c.id, x.c])).values()];
       const fit = Math.max(0, Math.floor((78 - lanes * 19) / 14));
       const shown = dls.length > fit ? dls.slice(0, Math.max(fit - 1, 0)) : dls;
       const dl = shown.map(c => `<div class="calv-dl" title="Deadline：${esc(c.name).replace(/"/g,'&quot;')}" onclick="calOpenCase('${c.id}')">⚠ ${esc(c.name)}</div>`).join('')
@@ -1802,7 +2039,7 @@
     document.getElementById('cal-list').innerHTML =
       `<div class="bd-title">這個月的專案（${inMonth.length}）</div>` +
       (inMonth.map(p => `<div class="cal-li" onclick="calOpenCase('${p.c.id}')">
-          <span class="badge b-${p.c.status}">${p.c.status}</span>
+          <i class="cal-sw" style="background:${colors.get(p.c.id)[0]}"></i>
           <span class="cal-li-name">${esc(p.c.name)}</span>
           <span class="cal-li-date">${p.s === p.e ? md(p.s) : md(p.s) + ' → ' + md(p.e)}</span>
         </div>`).join('') || '<div class="empty" style="padding:12px 0">這個月沒有排專案</div>') +
@@ -1871,8 +2108,20 @@
   function updateBackupWarn() { document.querySelector('.btn-more')?.classList.toggle('warn', backupOverdue()); }
 
   // ── 缺資料檢查：缺起訖日期、缺報價、已收頭款卻沒填頭款收款日期（終止的不算）──
+  // 改成終止時一定要選原因：打開案子、直接在「終止原因」那一列跳出選單
+  function askLostReason(id) {
+    if (viewingId !== id) openPanel(id);
+    setTimeout(() => {
+      const row = document.querySelector('#panel-scroll [onclick*="LOST_DD_ITEMS"]'); if (!row) return;
+      row.scrollIntoView({ block: 'center' });
+      showInlineDD(row, LOST_DD_ITEMS.filter(x => x.label !== '清除' && !x.sep), v => setMeta('lost', v));
+      showToast('這個案子為什麼終止？選一個原因，年終復盤會用到');
+    }, 80);
+  }
+  // 檢討備註：框框跟著字數長高，整段都看得到
+  function adNoteFit(t) { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
   function missingWhat(c) {
-    if (c.status === '終止') return [];
+    if (c.status === '終止') return caseMeta(c).lost ? [] : ['缺終止原因'];
     const noHeadDate = payLabel(c.payment_status) === '已收頭款' && Number(c.quote_amount) > 0 && !caseDepositDate(c);
     return [!caseDays(c) && '缺日期', !Number(c.quote_amount) && '缺報價', noHeadDate && '缺頭款收款日期'].filter(Boolean);
   }
@@ -1923,9 +2172,9 @@
   function setMeta(key, value) {
     const c = cases.find(x=>x.id===viewingId); if (!c) return;
     const m = caseMeta(c);
-    const meta = { type:'meta', source: m.source || '', lost: m.lost || '', got: m.got || '', full: m.full || '', [key]: value || '' };
+    const meta = { type:'meta', source: m.source || '', lost: m.lost || '', got: m.got || '', full: m.full || '', signed: m.signed || '', contact: m.contact || '', ref: m.ref || '', [key]: value || '' };
     const all = parseTasks(c.tasks).filter(t=>t.type!=='meta');
-    c.tasks = JSON.stringify((meta.source || meta.lost || meta.got || meta.full) ? [...all, meta] : all);
+    c.tasks = JSON.stringify((meta.source || meta.lost || meta.got || meta.full || meta.signed || meta.contact || meta.ref) ? [...all, meta] : all);
     syncTasks(c); renderAll(); renderPanel();
   }
   // 收款方式：預設分兩期（頭款＋尾款）；一次付清的存在 meta.full，只有一筆全款、一個收款日期、一張發票
@@ -2069,13 +2318,38 @@
   // ── 報價單檔案：一個專案放一份 PDF 或圖片，存在 Supabase Storage 的 quotes 空間（要登入才能讀寫）。
   // 專案這邊只在 tasks 裡記一筆 { type:'quote', path, name, mime, size, at }，檔案本身不進資料表 ──
   const QUOTE_BUCKET = 'quotes', QUOTE_MAX_MB = 10;
-  function caseQuoteFile(c) { return parseTasks(c.tasks).find(t=>t.type==='quote') || null; }
-  function writeQuoteFile(c, rec) {
+  // 一個專案可以放很多張報價單（tasks 裡每張一筆 type:'quote'，照上傳順序排）；舊資料只有一張的就是第 1 張
+  function caseQuoteFiles(c) { return parseTasks(c.tasks).filter(t=>t.type==='quote'); }
+  function caseQuoteFile(c) { return caseQuoteFiles(c)[0] || null; }
+  function writeQuoteFiles(c, list) {
     const all = parseTasks(c.tasks).filter(t=>t.type!=='quote');
-    c.tasks = JSON.stringify(rec ? [...all, rec] : all);
+    c.tasks = JSON.stringify([...all, ...list]);
     syncTasks(c); renderAll(); if (viewingId === c.id) renderPanel();
   }
-  // 拖曳上傳：報價單視窗開著時，把檔案拖到畫面上任何位置放開都可以（已經有一份的話就是換一份）
+  // 檔案存取集中在這裡（Supabase Storage 的 quotes 空間）
+  let qtStore = {
+    ok: () => !!(db && session),
+    url: async path => { const { data, error } = await db.storage.from(QUOTE_BUCKET).createSignedUrl(path, 3600); return error ? '' : data.signedUrl; },
+    up: async (path, blob, mime) => (await db.storage.from(QUOTE_BUCKET).upload(path, blob, { contentType: mime, upsert: false })).error,
+    rm: async paths => { await db.storage.from(QUOTE_BUCKET).remove(paths); },
+  };
+  // 報價單狀態：沒有報價單 → none；有報價單 → sent（等簽回）；按過「客戶已簽回」→ signed
+  function quoteState(c) { return caseMeta(c).signed ? 'signed' : caseQuoteFile(c) ? 'sent' : 'none'; }
+  function quoteIcon(c) {
+    const st = quoteState(c), n = caseQuoteFiles(c).length;
+    const tip = st === 'signed' ? '客戶已簽回' : st === 'sent' ? `報價單已傳${n > 1 ? ' ' + n + ' 張' : ''}，等客戶簽回` : '還沒傳報價單（點一下上傳）';
+    return `<span class="td-icon q-${st}" title="${tip}" onclick="event.stopPropagation();quickQuote('${c.id}')"><i>📄</i></span>`;
+  }
+  // 點名稱前的小圖示：直接打開這個案子的報價單視窗
+  function quickQuote(id) { if (viewingId !== id) openPanel(id); openQuoteModal(); }
+  function toggleQuoteSigned() {
+    const c = cases.find(x=>x.id===viewingId); if (!c) return;
+    const on = !caseMeta(c).signed;
+    setMeta('signed', on ? new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Taipei' }) : '');
+    showToast(on ? '已標記：客戶已簽回 ✓' : '已取消簽回標記');
+    renderQuoteModal();
+  }
+  // 拖曳上傳：報價單視窗開著時，把檔案拖到畫面上任何位置放開都可以，一次可以拖好幾個，會接在後面
   (() => {
     const ov = document.getElementById('qt-modal');
     let depth = 0;
@@ -2086,40 +2360,67 @@
     ov.addEventListener('drop', e => {
       if (!hasFile(e)) return;
       e.preventDefault(); depth = 0; ov.classList.remove('dragging');
-      if (!db || !session) return;
-      if (e.dataTransfer.files.length > 1) { renderQuoteModal('一次只能放一份，請只拖一個檔案。'); return; }
-      uploadQuoteFile(e.dataTransfer.files[0]);
+      if (!qtStore.ok()) return;
+      uploadQuoteFiles(e.dataTransfer.files);
     });
   })();
   function closeQuoteModal() { exitQuoteFull(); document.getElementById('qt-modal').classList.remove('open'); document.getElementById('qt-body').innerHTML = ''; }
+  // 多張報價單一次看一張：qtIdx 是目前看第幾張。電腦按 ‹ › 或鍵盤 ← →，手機左右滑
+  let qtIdx = 0, qtTok = 0;
   async function openQuoteModal() {
     const c = cases.find(x=>x.id===viewingId); if (!c) return;
+    qtIdx = 0;
     document.getElementById('qt-modal').classList.add('open');
     await renderQuoteModal();
   }
+  async function qtGo(d) {
+    const c = cases.find(x=>x.id===viewingId), n = c ? caseQuoteFiles(c).length : 0;
+    const to = qtIdx + d; if (to < 0 || to >= n) return;
+    const full = document.getElementById('qt-view')?.classList.contains('full');
+    if (full) exitQuoteFull();
+    qtIdx = to; await renderQuoteModal();
+    if (full) enterQuoteFull();
+  }
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('qt-modal').classList.contains('open') || !['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    if (/INPUT|TEXTAREA/.test(e.target?.tagName || '')) return;
+    e.preventDefault(); qtGo(e.key === 'ArrowLeft' ? -1 : 1);
+  });
   async function renderQuoteModal(note = '') {
     const c = cases.find(x=>x.id===viewingId); if (!c) return;
-    const body = document.getElementById('qt-body'), f = caseQuoteFile(c);
-    const picker = label => `<label class="qt-drop"><input type="file" accept="application/pdf,image/jpeg,image/png" style="display:none" onchange="uploadQuoteFile(this.files[0])">${label}</label>`;
+    const tok = ++qtTok;
+    const body = document.getElementById('qt-body'), files = caseQuoteFiles(c);
+    qtIdx = Math.max(0, Math.min(qtIdx, files.length - 1));
+    const f = files[qtIdx];
+    const picker = label => `<label class="qt-drop"><input type="file" multiple accept="application/pdf,image/jpeg,image/png" style="display:none" onchange="uploadQuoteFiles(this.files)">${label}</label>`;
     const warn = note ? `<div class="qt-note">${esc(note)}</div>` : '';
-    if (!db || !session) { body.innerHTML = `<div class="qt-empty">要先登入才能上傳或查看報價單。</div>`; return; }
-    if (!f) { body.innerHTML = warn + picker('<b>把檔案拖到這裡，或點一下選擇</b><span>PDF 或 JPG，一個專案放一份</span>'); return; }
+    if (!qtStore.ok()) { body.innerHTML = `<div class="qt-empty">要先登入才能上傳或查看報價單。</div>`; return; }
+    if (!f) { document.getElementById('qt-modal').style.setProperty('--qt-extra', '0px'); body.innerHTML = warn + picker('<b>把檔案拖到這裡，或點一下選擇</b><span>PDF 或 JPG，可以一次選好幾張</span>'); return; }
     body.innerHTML = `<div class="qt-empty">讀取中…</div>`;
-    let url = '';
-    const warm = warmQuote(c);
-    url = warm ? await warm.url : '';
+    const warm = warmQuote(c, f);
+    const url = warm ? await warm.url : '';
+    if (tok !== qtTok) return; // 讀取時已經換到別張
+    if (files[qtIdx + 1]) warmQuote(c, files[qtIdx + 1]);   // 下一張先在背景準備
+    const signed = caseMeta(c).signed;
+    const signRow = `<div class="qt-signrow"><button class="qt-sign${signed ? ' on' : ''}" onclick="toggleQuoteSigned()">${signed ? '<svg class="qt-ic" viewBox="0 0 12 12"><path d="M2.2 6.4 4.8 9 9.8 3.2"/></svg> 客戶已簽回' : '<svg class="qt-ic qt-x" viewBox="0 0 12 12"><path d="M2.8 2.8l6.4 6.4M9.2 2.8l-6.4 6.4"/></svg> 客戶未簽回'}</button>${signed ? `<small>${fmtDate(signed)}</small>` : '<small>簽回後按一下，列表上的小圖示會變綠勾</small>'}</div>`;
     const kb = f.size ? (f.size > 1048576 ? (f.size/1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size/1024)) + ' KB') : '';
     const info = `<div class="qt-info"><span>${esc(f.name||'報價單')}</span><small>${[kb, (f.at||'').slice(0,10)].filter(Boolean).join('・')}</small></div>`;
-    const touch = window.innerWidth <= 640;
-    const view = !url ? `<div class="qt-empty">找不到這份檔案，可能已經被刪除。可以重新上傳一份。</div>`
+    const touch = window.innerWidth <= 640, many = files.length > 1;
+    // 簽回那一列、換張那一列會佔高度，電腦版預覽區相對縮短，按鈕才不會被擠出畫面
+    document.getElementById('qt-modal').style.setProperty('--qt-extra', (46 + (many ? 42 : 0)) + 'px');
+    const view = !url ? `<div class="qt-empty">找不到這份檔案，可能已經被刪除。可以刪掉這張再重新上傳。</div>`
       : `<div class="qt-view" id="qt-view"><div class="qt-stage" id="qt-stage"></div><div class="qt-loading" id="qt-loading">讀取中…</div><button class="qt-full-x" onclick="exitQuoteFull()">✕</button></div>
-         <div class="qt-tip">${touch ? '點一下放大檢視，雙指可以縮放' : '滾輪放大縮小・按住拖曳移動・點兩下還原'}</div>`;
-    body.innerHTML = warn + info + view + `<div class="qt-actions">
+         <div class="qt-tip">${touch ? '點一下放大檢視，雙指可以縮放' + (many ? '・左右滑動換張' : '') : '滾輪放大縮小・按住拖曳移動・點兩下還原' + (many ? '・鍵盤 ← → 換張' : '')}</div>`;
+    const pager = many ? `<div class="qt-pager"><button onclick="qtGo(-1)" ${qtIdx ? '' : 'disabled'} aria-label="上一張">‹</button><span>${qtIdx + 1} / ${files.length}</span><button onclick="qtGo(1)" ${qtIdx < files.length - 1 ? '' : 'disabled'} aria-label="下一張">›</button></div>` : '';
+    body.innerHTML = warn + signRow + info + view + pager + `<div class="qt-actions">
         ${url ? `<a class="qt-btn" href="${url}" target="_blank" rel="noopener">另開視窗</a>` : ''}
-        ${picker('<span class="qt-btn">換一份</span>').replace('class="qt-drop"','class="qt-inline"')}
-        <button class="qt-btn qt-del" onclick="deleteQuoteFile()">刪除</button>
+        ${picker('<span class="qt-btn">＋ 再加一張</span>').replace('class="qt-drop"','class="qt-inline"')}
+        <button class="qt-btn qt-del" onclick="deleteQuoteFile()">${many ? '刪除這張' : '刪除'}</button>
       </div>`;
-    if (url) showQuoteFile(url, f.mime, warm);
+    if (url) {
+      showQuoteFile(url, f.mime, warm);
+      const v = document.getElementById('qt-view'); if (v) v._swipe = d => qtGo(d);
+    }
   }
   // PDF 用 pdf.js 一頁一頁畫成圖（Safari、Chrome 看起來才會一樣，也才能自己控制縮放）；元件按下去才載入，載入失敗就退回瀏覽器內建的顯示
   const PDFJS = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
@@ -2130,14 +2431,14 @@
     if (!window.pdfjsLib) { await loadScript(PDFJS + 'build/pdf.min.js'); window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS + 'build/pdf.worker.min.js'; }
     return window.pdfjsLib;
   }
-  function warmQuote(c) {
-    const f = c && caseQuoteFile(c); if (!f || !db || !session) return null;
+  function warmQuote(c, f = c && caseQuoteFile(c)) {
+    if (!f || !qtStore.ok()) return null;
     let e = quoteCache.get(f.path);
     if (e && Date.now() - e.at < 50 * 60000) return e;
     e = { at: Date.now() };
     e.url = (async () => {
       let url = '';
-      try { const { data, error } = await db.storage.from(QUOTE_BUCKET).createSignedUrl(f.path, 3600); if (!error) url = data.signedUrl; } catch (_) {}
+      try { url = await qtStore.url(f.path); } catch (_) {}
       if (!url) quoteCache.delete(f.path);
       return url;
     })();
@@ -2243,6 +2544,10 @@
       if (!pts.has(e.pointerId)) return;
       const at = pts.get(e.pointerId); pts.delete(e.pointerId);
       if (pts.size) { snap(); return; }
+      if (moved && s <= 1.01 && start && start.p.length === 1 && view._swipe) {
+        const dx = at[0] - start.p[0][0], dy = at[1] - start.p[0][1];
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { view._swipe(dx < 0 ? 1 : -1); return; }
+      }
       if (moved || Date.now() - downAt > 350) return;
       const now = Date.now();
       if (now - lastTap < 320) { lastTap = 0; zoomAt(at[0], at[1], s > 1.01 ? 1 : 2.5); return; }
@@ -2282,33 +2587,41 @@
       img.src = u;
     });
   }
-  async function uploadQuoteFile(file) {
-    const c = cases.find(x=>x.id===viewingId); if (!c || !file) return;
-    const isPdf = file.type === 'application/pdf', isImg = file.type === 'image/jpeg' || file.type === 'image/png';
-    if (!isPdf && !isImg) { renderQuoteModal('只能上傳 PDF 或 JPG 檔。'); return; }
-    if (file.size > QUOTE_MAX_MB * 1048576 && isPdf) { renderQuoteModal(`檔案超過 ${QUOTE_MAX_MB} MB，請先壓縮再上傳。`); return; }
-    document.getElementById('qt-body').innerHTML = `<div class="qt-empty">上傳中…</div>`;
-    const blob = isImg ? await shrinkImage(file) : file;
-    const mime = isPdf ? 'application/pdf' : (blob === file ? file.type : 'image/jpeg');
-    const path = `${c.id}/${Date.now()}.${isPdf ? 'pdf' : mime === 'image/png' ? 'png' : 'jpg'}`;
-    const old = caseQuoteFile(c);
-    let error;
-    try { ({ error } = await db.storage.from(QUOTE_BUCKET).upload(path, blob, { contentType: mime, upsert: false })); } catch (e) { error = e; }
-    if (error) {
-      const msg = /bucket.*not.*found/i.test(error.message||'') ? '檔案空間還沒建立，請先到 Supabase 執行設定。' : '上傳失敗：' + (error.message || '請確認網路後再試一次');
-      renderQuoteModal(msg); return;
+  // 一次可以上傳好幾張，依序上傳、接在原本的後面；有不合格的檔案會跳過並提醒
+  async function uploadQuoteFiles(list) {
+    const c = cases.find(x=>x.id===viewingId); if (!c) return;
+    const all = [...(list || [])]; if (!all.length) return;
+    const ok = [], skipped = [];
+    for (const file of all) {
+      const isPdf = file.type === 'application/pdf', isImg = file.type === 'image/jpeg' || file.type === 'image/png';
+      if (!isPdf && !isImg) skipped.push(`${file.name}（只能上傳 PDF 或 JPG）`);
+      else if (isPdf && file.size > QUOTE_MAX_MB * 1048576) skipped.push(`${file.name}（超過 ${QUOTE_MAX_MB} MB，請先壓縮）`);
+      else ok.push(file);
     }
-    writeQuoteFile(c, { type:'quote', path, name: file.name, mime, size: blob.size, at: new Date().toISOString() });
-    if (old && old.path !== path) { quoteCache.delete(old.path); try { await db.storage.from(QUOTE_BUCKET).remove([old.path]); } catch (e) {} }
-    showToast('報價單已上傳 ✓');
-    renderQuoteModal();
+    const added = []; let failed = '';
+    const body = document.getElementById('qt-body');
+    for (const [i, file] of ok.entries()) {
+      body.innerHTML = `<div class="qt-empty">上傳中…${ok.length > 1 ? ` ${i + 1} / ${ok.length}` : ''}</div>`;
+      const isPdf = file.type === 'application/pdf';
+      const blob = isPdf ? file : await shrinkImage(file);
+      const mime = isPdf ? 'application/pdf' : (blob === file ? file.type : 'image/jpeg');
+      const path = `${c.id}/${Date.now()}-${i}.${isPdf ? 'pdf' : mime === 'image/png' ? 'png' : 'jpg'}`;
+      let error;
+      try { error = await qtStore.up(path, blob, mime); } catch (e) { error = e; }
+      if (error) { failed = /bucket.*not.*found/i.test(error.message||'') ? '檔案空間還沒建立，請先到 Supabase 執行設定。' : '上傳失敗：' + (error.message || '請確認網路後再試一次'); break; }
+      added.push({ type:'quote', path, name: file.name, mime, size: blob.size, at: new Date().toISOString() });
+    }
+    const before = caseQuoteFiles(c);
+    if (added.length) { writeQuoteFiles(c, [...before, ...added]); qtIdx = before.length; showToast(`報價單已上傳 ${added.length} 張 ✓`); }
+    const note = [failed, skipped.length ? '沒有上傳：' + skipped.join('、') : ''].filter(Boolean).join('　');
+    renderQuoteModal(note);
   }
   async function deleteQuoteFile() {
-    const c = cases.find(x=>x.id===viewingId), f = c && caseQuoteFile(c); if (!f) return;
-    if (!confirm('確定刪除這份報價單？刪掉後救不回來。')) return;
+    const c = cases.find(x=>x.id===viewingId), files = c ? caseQuoteFiles(c) : [], f = files[qtIdx]; if (!f) return;
+    if (!confirm(files.length > 1 ? `確定刪除第 ${qtIdx + 1} 張報價單？刪掉後救不回來。` : '確定刪除這份報價單？刪掉後救不回來。')) return;
     quoteCache.delete(f.path);
-    try { await db.storage.from(QUOTE_BUCKET).remove([f.path]); } catch (e) {}
-    writeQuoteFile(c, null);
+    try { await qtStore.rm([f.path]); } catch (e) {}
+    writeQuoteFiles(c, files.filter((_, i) => i !== qtIdx));
     showToast('報價單已刪除');
     renderQuoteModal();
   }
@@ -2494,7 +2807,7 @@
     document.getElementById('cl-title').textContent = name;
     document.getElementById('cl-body').innerHTML = `
       <div class="yr-stats">
-        <div class="yr-card"><div class="yr-label">已入帳營業額（未稅）</div><div class="yr-value c-income">${money(inc)}</div></div>
+        <div class="yr-card"><div class="yr-label">入帳營業額（未稅）</div><div class="yr-value c-income">${money(inc)}</div></div>
         <div class="yr-card"><div class="yr-label">平均日均收入</div><div class="yr-value ${d ? (d.daily >= DAILY_GOOD ? 'c-income' : 'c-expense') : ''}">${d ? money(d.daily) : '—'}</div></div>
         <div class="yr-card"><div class="yr-label">結案後幾天收款</div><div class="yr-value">${l ? (l.avg > 0 ? l.avg + ' 天' : '當天') : '—'}</div></div>
       </div>
@@ -2792,6 +3105,82 @@
     m.grade = gradeOf(Object.values(m.lights).filter(Boolean));
     return m;
   }
+  // ── OKR：每年一組，存在財務那一年的資料裡（fin.years[年].okr）。KR 可以接系統自動算的數字，或自己填 ──
+  const OKR_AUTO = {
+    net:       { label: '確定合作金額（未稅）', money: true, get: S => S.wonNet },
+    won:       { label: '確定合作案件數',       unit: '案',  get: S => S.won },
+    avgDaily:  { label: '平均日均收入',         money: true, get: S => S.avgDaily },
+    realDaily: { label: '平均真實日均（依工時）', money: true, get: (S, y) => { const r = cases.filter(c => auditYear(c) === y && caseTime(c).total && netQuote(c) && c.status !== '終止' && payLabel(c.payment_status) !== '互惠'); const d = r.reduce((s, c) => s + caseTime(c).total, 0); return d ? Math.round(r.reduce((s, c) => s + netQuote(c) - costTotal(c), 0) / d) : null; } },
+    win:       { label: '成交率',               unit: '%',   get: S => S.win },
+    margin:    { label: '毛利率',               unit: '%',   get: S => S.margin },
+    repeat:    { label: '回頭客佔比',           unit: '%',   get: S => S.repeat },
+  };
+  const okrOf = y => (fin.years[y] && fin.years[y].okr) || (fin.drafts[y] && fin.drafts[y].okr) || null;
+  const okrNum = v => { const t = String(v ?? '').replace(/[,\s$＄]/g, ''); if (!t) return null; const m = t.match(/^(-?[\d.]+)(萬|w|W|k|K)?/); if (!m) return null; return +m[1] * (m[2] === '萬' || /w/i.test(m[2] || '') ? 10000 : /k/i.test(m[2] || '') ? 1000 : 1); };
+  const okrFmt = (n, kr) => { if (n == null || n === '') return '—'; const a = kr.auto && OKR_AUTO[kr.auto];
+    if (a ? a.money : kr.money) return '$' + Math.round(n).toLocaleString(); const u = a ? a.unit : (kr.unit || ''); return (+n).toLocaleString() + (u ? (u === '%' ? '%' : ' ' + u) : ''); };
+  function okrRows(y, S) {
+    const o = okrOf(y); if (!o || !o.krs) return [];
+    S = S || auditSummary(cases.filter(c => auditYear(c) === y).map(auditCase));
+    return o.krs.filter(k => k.name || k.auto).map(k => {
+      const cur = k.auto && OKR_AUTO[k.auto] ? OKR_AUTO[k.auto].get(S, y) : okrNum(k.cur);
+      const tgt = okrNum(k.target);
+      const pct = tgt && cur != null ? Math.max(0, Math.min(100, Math.round(cur / tgt * 100))) : null;
+      return { k, cur, tgt, pct, name: k.name || OKR_AUTO[k.auto].label };
+    });
+  }
+  const okrLight = p => p == null ? '' : p >= 70 ? 'good' : p >= 40 ? 'warn' : 'bad';
+  function okrScore(rows) { const r = rows.filter(x => x.pct != null); return r.length ? Math.round(r.reduce((s, x) => s + x.pct, 0) / r.length) : null; }
+  function okrCard(y, S) {
+    const rows = okrRows(y, S), sc = okrScore(rows), l = okrLight(sc), hit = rows.filter(r => r.pct === 100).length;
+    if (!rows.length) return `<div class="ad-m okr empty" onclick="openOkr('${y}')"><div class="ad-m-top"><span class="ad-m-l">OKR 達成率</span><span class="ad-light">還沒設定</span></div>
+      <div class="ad-m-v" style="color:#CCC">—</div><div class="ad-m-s">點這裡設定 ${y} 年的目標</div></div>`;
+    return `<div class="ad-m okr ${l}" onclick="openOkr('${y}')" title="點一下看每一項、修改目標"><div class="ad-m-top"><span class="ad-m-l">OKR 達成率</span><span class="ad-light ${l}">${l ? LIGHT_TEXT[l] : '資料不足'}</span></div>
+      <div class="ad-m-v">${sc == null ? '—' : sc + '%'}</div><div class="ad-m-s">${rows.length} 項 KR・已達成 ${hit} 項・點這裡看細項</div></div>`;
+  }
+  function okrCardPrint(y, S) {
+    const rows = okrRows(y, S), sc = okrScore(rows), l = okrLight(sc); if (!rows.length) return '';
+    return `<div class="ad-m ${l}"><div class="ad-m-top"><span class="ad-m-l">OKR 達成率</span><span class="ad-light ${l}">${l ? LIGHT_TEXT[l] : '資料不足'}</span></div>
+      <div class="ad-m-v">${sc == null ? '—' : sc + '%'}</div><div class="ad-m-s">${rows.map(r => `${esc(r.name)} ${r.pct == null ? '—' : r.pct + '%'}`).join('・')}</div></div>`;
+  }
+  let okrYear = '';
+  async function openOkr(y) { await loadFinance(); okrYear = y; renderOkr(); document.getElementById('okr-modal').classList.add('open'); }
+  function closeOkr() { document.getElementById('okr-modal').classList.remove('open'); if (document.getElementById('ad-modal').classList.contains('open')) renderAudit(); }
+  function okrData() { const d = finData(okrYear); if (!d.okr) d.okr = { obj: '', krs: [] }; return d; }
+  function okrSave(d) { finSave(okrYear, d); }
+  function okrSet(i, key, val) { const d = okrData(); const k = d.okr.krs[i]; if (!k || k[key] === val) return; k[key] = val; okrSave(d); renderOkr(); }
+  function okrObj(v) { const d = okrData(); if (d.okr.obj === v) return; d.okr.obj = v; okrSave(d); }
+  function okrAdd() { const d = okrData(); d.okr.krs.push({ id: finId(), name: '', auto: '', target: '', cur: '', unit: '' }); okrSave(d); renderOkr();
+    setTimeout(() => { const ins = document.querySelectorAll('#okr-body .okr-n input'); ins[ins.length - 1]?.focus(); }, 30); }
+  function okrDel(i) { const d = okrData(); const k = d.okr.krs[i]; if (k && (k.name || k.target) && !confirm(`刪除「${k.name || OKR_AUTO[k.auto]?.label || ''}」這一項？`)) return; d.okr.krs.splice(i, 1); okrSave(d); renderOkr(); }
+  function okrCopyPrev() {
+    const py = Object.keys(fin.years).filter(k => k < okrYear && fin.years[k].okr && fin.years[k].okr.krs.length).sort().pop(); if (!py) return;
+    const d = okrData(); d.okr.krs = fin.years[py].okr.krs.map(k => ({ ...k, id: finId(), cur: '' })); okrSave(d); renderOkr(); showToast(`已帶入 ${py} 年的 KR，目標數字記得改成今年的`);
+  }
+  function renderOkr() {
+    const y = okrYear, o = okrOf(y) || { obj: '', krs: [] }, rows = okrRows(y), byId = new Map(rows.map(r => [r.k.id, r]));
+    document.getElementById('okr-title').textContent = `${y} 年 OKR`;
+    const enc = v => esc(String(v ?? '')).replace(/"/g, '&quot;');
+    const blurSave = (i, key) => `onblur="okrSet(${i},'${key}',this.value.trim())" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()"`;
+    const trs = o.krs.map((k, i) => { const r = byId.get(k.id), a = k.auto && OKR_AUTO[k.auto];
+      return `<tr>
+        <td class="okr-n" data-l="KR（想達成什麼）"><input value="${enc(k.name)}" placeholder="${a ? enc(a.label) : '例如：大品牌合作'}" ${blurSave(i, 'name')}></td>
+        <td data-l="數字從哪來"><select onchange="okrSet(${i},'auto',this.value)"><option value="">自己填</option>${Object.entries(OKR_AUTO).map(([v, x]) => `<option value="${v}"${k.auto === v ? ' selected' : ''}>自動：${x.label}</option>`).join('')}</select></td>
+        <td data-l="目標"><input class="num" inputmode="decimal" value="${enc(k.target)}" placeholder="${a && a.money ? '例如 150萬' : a && a.unit === '%' ? '例如 60' : '例如 3'}" ${blurSave(i, 'target')}></td>
+        <td data-l="目前">${a ? `<span class="okr-auto">${okrFmt(r?.cur, k)}<small>系統自動算</small></span>` : `<input class="num" inputmode="decimal" value="${enc(k.cur)}" placeholder="填目前數字" ${blurSave(i, 'cur')}>`}</td>
+        <td data-l="達成" class="okr-pct ${okrLight(r?.pct)}">${r?.pct == null ? '—' : r.pct + '%'}</td>
+        <td class="okr-d" style="width:24px"><button class="okr-del" title="刪除這一項" onclick="okrDel(${i})">✕</button></td></tr>`; }).join('');
+    const sc = okrScore(rows), prevY = Object.keys(fin.years).filter(k => k < y && fin.years[k].okr && fin.years[k].okr.krs.length).sort().pop();
+    document.getElementById('okr-body').innerHTML = `
+      <input class="okr-obj" value="${enc(o.obj)}" placeholder="今年的目標（O），例如：走向大師定位，用品牌換錢" onblur="okrObj(this.value.trim())" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()">
+      ${o.krs.length ? `<table class="okr-tbl"><thead><tr><th>KR（想達成什麼）</th><th>數字從哪來</th><th style="text-align:right">目標</th><th style="text-align:right">目前</th><th style="text-align:right">達成</th><th></th></tr></thead><tbody>${trs}</tbody></table>`
+        : '<div class="empty" style="padding:14px 0">還沒有 KR，按下面「＋ 新增 KR」開始</div>'}
+      <div class="okr-foot">
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="tm-add" style="margin:0" onclick="okrAdd()">＋ 新增 KR</button>${!o.krs.length && prevY ? `<button class="tm-add" style="margin:0" onclick="okrCopyPrev()">沿用 ${prevY} 年的 KR</button>` : ''}</div>
+        <div style="font-size:0.86rem">平均達成 <b class="okr-pct ${okrLight(sc)}" style="font-size:1.05rem">${sc == null ? '—' : sc + '%'}</b></div>
+      </div>
+      <div class="okr-tip">・「數字從哪來」選<b>自動</b>的話，目前數字由系統從專案資料算，不用自己填；選「自己填」的（例如 IG 追蹤、展覽、得獎），每季更新一次就好。<br>・金額可以直接打「150萬」。每一項最多算 100%，卡片顯示的是全部 KR 的平均：70% 以上綠色、40–70% 橘色、40% 以下紅色。</div>`;
+  }
   let adFilter = 'all';
   function openAudit() {
     const thisYear = viewYear === 'all' ? String(new Date().getFullYear()) : viewYear;
@@ -2800,6 +3189,7 @@
     adFilter = 'all';
     renderAudit();
     document.getElementById('ad-modal').classList.add('open');
+    if (!fin.loaded) loadFinance().then(() => { if (document.getElementById('ad-modal').classList.contains('open')) renderAudit(); });
   }
   function closeAudit() { document.getElementById('ad-modal').classList.remove('open'); }
   function setAuditFilter(f) { adFilter = f; renderAudit(); }
@@ -2811,6 +3201,7 @@
   }
   function renderAudit() {
     document.getElementById('ad-body').innerHTML = auditHTML(document.getElementById('ad-year').value, false);
+    requestAnimationFrame(() => document.querySelectorAll('#ad-body .ad-note').forEach(adNoteFit));
   }
   // 新視窗：同一份內容，備註改成純文字，方便列印或存成 PDF
   function openAuditWindow() {
@@ -2957,13 +3348,17 @@
       '3. 盤點明年可能回來的客戶（高機率、中機率、需要主動維繫），以及哪些不建議再接',
       '4. 拓圈：今年接觸到的窗口和圈子，哪些值得系統性地往裡走，具體可以做的三件事',
       '5. 個人 IP 發展：哪些案子最能累積我的藝術家品牌，明年該怎麼取捨',
-      '6. 其他你從數據或備註裡看出、我可能沒注意到的事', '',
+      '6. 時間花在哪裡：哪類工作（創作／溝通修改／交通現場）、哪個客戶最花時間，真實日均最高和最低的案子，溝通修改太多的案子下次報價該怎麼寫',
+      '7. 誰帶來最多案子（介紹人、互惠案後續有沒有帶來生意）',
+      '8. 其他你從數據或備註裡看出、我可能沒注意到的事', '',
       '我的目標是走向大師定位，用品牌換錢而不是用時間換錢。數據不足的地方請直接說，並告訴我明年該多記錄什麼。', '');
     L.push('## 計算方式說明', '',
       '- 金額都是未稅（報價 ÷ 1.05），成本是我自己填的實際支出',
       '- 確定合作＝狀態是進行中或已完成、而且有收費；互惠、沒報價、暫停、接洽中、終止都不算',
       `- 日均收入＝（未稅金額 − 成本）÷ 專案天數（起訖日期含頭尾）；我的達標線是每天 $${DAILY_GOOD.toLocaleString()}`,
       '- 收款天數＝尾款收款日期 − 專案結束日期',
+      '- 工時以半天為單位，我每週補記一次：1–4 小時算半天、超過 4 小時算 1 天；分成創作、溝通修改、交通現場三類',
+      '- 真實日均＝（未稅金額 − 成本）÷ 實際工時天數；有記工時的案子請以真實日均為準，上面的日均（用起訖日期算）只是參考',
       '- 案件依接案日期歸年（沒填就看建立專案那天或開始日期，取比較早的），這一年接到、之後才執行的也算在這一年；實際收入則照收款日期算在收款那年', '');
     L.push('## 年度總覽', '', table(['指標', '數值', '目標', '燈號'], [
       ['確定合作案件', `${S.won} 案（已完成 ${S.done}、進行中 ${S.won - S.done}）`, '', ''],
@@ -2983,13 +3378,33 @@
     L.push('## 分類統計', '', table(['類別', '案件', '確定合作／終止', '成交率', '確定合作金額', '成本', '毛利率', '平均日均', '平均收款天數'],
       cats.map(k => { const s = auditSummary(rows.filter(r => (r.c.category || '其他') === k));
         return [k, s.n, `${s.won}／${s.lost}`, pctT(s.win), money(s.wonNet), money(s.doneCost), pctT(s.margin), money(s.avgDaily), s.lag == null ? '—' : s.lag + ' 天']; })), '');
+    const okrR = okrRows(year, S);
+    if (okrR.length) L.push(`## ${year} 年 OKR（我年初訂的目標）`, '', okrOf(year).obj ? `目標（O）：${okrOf(year).obj}` : '', '',
+      table(['KR', '數字來源', '目標', '實際', '達成'], okrR.map(r => [r.name, r.k.auto ? '系統自動算' : '自己填', okrFmt(r.tgt, r.k), okrFmt(r.cur, r.k), r.pct == null ? '—' : r.pct + '%'])), '',
+      `平均達成率：${okrScore(okrR) ?? '—'}%。請對照這些目標評估我今年的表現，並建議明年的 OKR 該怎麼訂（哪些要保留、調高、換掉）。`, '');
     if (findLines.length) L.push('## 系統自動整理的重點（規則計算，僅供參考）', '', ...findLines, '');
     L.push(`## ${year} 年逐案資料`, '', table(
-      ['案件', '客戶', '類別', '狀態', '付款', '接案日期', '起訖日期', '天數', '報價含稅', '未稅', '成本', '毛利率', '日均', '收款天數', '案件來源', '終止原因', '系統評等', '系統標籤'],
-      rows.map(r => { const c = r.c, m = caseMeta(c);
-        return [c.name, c.client || '', c.category || '其他', c.status, r.pay || '', caseGotDate(c), c.start_date ? `${c.start_date} ～ ${c.end_date || ''}` : '未排', r.days || '', r.gross ? money(r.gross) : '', r.net ? money(r.net) : '', r.cost ? money(r.cost) : '',
-          r.margin == null ? '' : r.margin + '%', r.daily == null ? '' : money(r.daily), r.lag == null ? (r.unpaidDays != null ? '未收齊' : '') : r.lag, m.source || '', m.lost || '',
+      ['案件', '客戶', '窗口', '類別', '狀態', '付款', '接案日期', '起訖日期', '天數', '報價含稅', '未稅', '成本', '毛利率', '日均', '工時（創作／溝通／現場）', '真實日均', '收款天數', '案件來源', '介紹人', '終止原因', '系統評等', '系統標籤'],
+      rows.map(r => { const c = r.c, m = caseMeta(c), t = caseTime(c), rd = realDaily(c);
+        return [c.name, c.client || '', m.contact || '', c.category || '其他', c.status, r.pay || '', caseGotDate(c), c.start_date ? `${c.start_date} ～ ${c.end_date || ''}` : '未排', r.days || '', r.gross ? money(r.gross) : '', r.net ? money(r.net) : '', r.cost ? money(r.cost) : '',
+          r.margin == null ? '' : r.margin + '%', r.daily == null ? '' : money(r.daily), t.total ? `${fmtDays(t.total)} 天（${fmtDays(t.create)}／${fmtDays(t.comm)}／${fmtDays(t.site)}）` : '未記', rd == null ? '' : money(rd),
+          r.lag == null ? (r.unpaidDays != null ? '未收齊' : '') : r.lag, m.source || '', m.ref || '', m.lost || '',
           r.grade || '', r.tags.map(t => t[1]).join('、')]; })), '');
+    // 時間花在哪裡：三類工作、各客戶的工時合計
+    const timed = rows.filter(r => caseTime(r.c).total);
+    if (timed.length) {
+      const tk = { create: 0, comm: 0, site: 0 }, byClient = new Map();
+      timed.forEach(r => { const t = caseTime(r.c); TIME_KINDS.forEach(([k]) => tk[k] += t[k]); const k = r.c.client || r.c.name; byClient.set(k, (byClient.get(k) || 0) + t.total); });
+      const tot = tk.create + tk.comm + tk.site, pc = n => tot ? Math.round(n / tot * 100) + '%' : '—';
+      L.push('## 時間花在哪裡（有記工時的案子）', '', `共 ${timed.length} 案有記工時，合計 ${fmtDays(tot)} 天。`, '',
+        table(['工作類別', '天數', '佔比'], TIME_KINDS.map(([k, l]) => [l, fmtDays(tk[k]), pc(tk[k])])), '',
+        table(['客戶', '工時（天）', '佔比'], [...byClient].sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, fmtDays(v), pc(v)])), '');
+    } else L.push('## 時間花在哪裡', '', '（這一年還沒有記工時，日均都是用起訖日期估的）', '');
+    // 誰帶來案子：依介紹人統計
+    const refs = new Map();
+    rows.filter(r => caseMeta(r.c).ref).forEach(r => { const k = caseMeta(r.c).ref; const v = refs.get(k) || { n: 0, net: 0, list: [] }; v.n++; if (r.won) v.net += r.net; v.list.push(r.c.name); refs.set(k, v); });
+    if (refs.size) L.push('## 誰帶來案子（介紹人）', '', table(['介紹人／來源貼文', '帶來案件', '成交金額（未稅）', '案件'],
+      [...refs].sort((a, b) => b[1].n - a[1].n).map(([k, v]) => [k, v.n, money(v.net), v.list.join('、')])), '');
     const carriedList = carriedCases(year);
     if (carriedList.length) L.push(`## 其中排到之後才執行的案子（${year} 接到，收入會在收款那年入帳）`, '', table(['案件', '客戶', '狀態', '執行日期', '金額（未稅）', '備註'],
       carriedList.map(c => [c.name, c.client || '', c.status, `${c.start_date || ''}${c.end_date && c.end_date !== c.start_date ? ' ～ ' + c.end_date : ''}`, netQuote(c) ? money(netQuote(c)) : '', caseMemo(c)])), '');
@@ -3067,7 +3482,7 @@
     };
     const pctT = v => v == null ? '—' : v + '%';
     const metrics = `<div class="ad-sec"><div class="ad-sec-t">指標評估</div>
-      <div class="ad-sec-d">綠色達標、橙色注意、紅色待改善；年度總評是七項燈號的平均。</div>
+      <div class="ad-sec-d">綠色達標、橙色注意、紅色待改善；年度總評是前七項燈號的平均（OKR 是你自己訂的方向，另外看、不算進總評）。</div>
       <div class="ad-metrics">
         ${metric('win', '成交率', pctT(S.win), `成交 ${S.won}・終止 ${S.lost}${vsPrev(S.win, P && P.win, pctT) ? '・' + vsPrev(S.win, P.win, pctT) : ''}`)}
         ${metric('dailyOk', '日均達標率', pctT(S.dailyOk), `日均 ≥ $${DAILY_GOOD.toLocaleString()} 的案件，共 ${S.dailyN} 案可算`)}
@@ -3076,6 +3491,7 @@
         ${metric('repeat', '回頭客佔比', pctT(S.repeat), '成交案件中舊客回頭的比例')}
         ${metric('overdue', '逾期待收', S.overdue == null ? '—' : S.overdue + ' 案', `完成超過 30 天未收齊${S.dueAmt ? `・待收 ${money(S.dueAmt)}` : ''}`)}
         ${metric('data', '資料完整度', pctT(S.data), S.missing ? `${S.missing} 案缺日期或報價` : '日期、報價都有填')}
+        ${forPrint ? okrCardPrint(year, S) : okrCard(year, S)}
       </div></div>`;
 
     // 3. 分類評估：每個類別一列
@@ -3133,7 +3549,7 @@
       const c = r.c, est = !r.done ? ' ad-est' : '';
       const note = caseAuditNote(c);
       const noteCell = forPrint ? `<td class="ad-note-p">${esc(note)}</td>`
-        : `<td class="l" onclick="event.stopPropagation()"><input type="text" class="ad-note" placeholder="寫下檢討…" value="${esc(note).replace(/"/g,'&quot;')}" onblur="saveAuditNote('${c.id}',this)" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()"></td>`;
+        : `<td class="l ad-note-td" onclick="event.stopPropagation()"><textarea class="ad-note" rows="1" placeholder="寫下檢討…" title="Enter 儲存，Shift＋Enter 換行" oninput="adNoteFit(this)" onblur="saveAuditNote('${c.id}',this)" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();this.blur()}">${esc(note)}</textarea></td>`;
       return `<tr class="ad-row"${forPrint ? '' : ` onclick="adOpenCase('${c.id}')"`}>
         <td class="l ad-name"><b>${esc(c.name)}</b><small>${c.client ? esc(c.client) + '・' : ''}${range(c)}${caseYear(c) > year && c.status !== '終止' ? `・<span style="color:#6A4BB0">${caseYear(c)} 執行</span>` : ''}</small>${r.memo ? `<div class="ad-memo${forPrint ? ' full' : ''}" title="${esc(r.memo).replace(/"/g,'&quot;')}">${esc(r.memo)}</div>` : ''}</td>
         <td class="l"><span class="ad-st s-${c.status}">${c.status}</span></td>
@@ -3447,6 +3863,11 @@
   // 資料表還沒建立時先存在這台裝置；示範模式不存。專案、財務的資料完全不會被這裡改到
   const venDemo = () => typeof _demo !== 'undefined' && _demo; // 正式版沒有示範模式
   const VEN_CATS = ['公關公司','客戶窗口','印刷','裱框','空間工程','攝影團隊','其他'];
+  // 自己新增的分類（例如妝髮）不另外存，直接從廠商資料裡收集：有廠商用到就會出現，排在內建分類後面、「其他」前面
+  function venCats() {
+    const extra = [...new Set(ven.list.map(v => (v.cat || '').trim()).filter(k => k && !VEN_CATS.includes(k)))];
+    return [...VEN_CATS.slice(0, -1), ...extra, '其他'];
+  }
   const ven = { loaded: false, cloud: false, list: [], open: new Set(), editing: null };
   const venId = () => 'v' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
   const P = (name, role, phone, email, line) => ({ name, role: role || '', phone: phone || '', email: email || '', line: line || '' });
@@ -3573,8 +3994,9 @@
     const q = (document.getElementById('ven-q')?.value || '').trim().toLowerCase();
     const byName = (a, b) => strokeOrder.compare(a.name || '', b.name || '');
     const hit = ven.list.filter(v => !q || venSearchText(v).includes(q));
-    const inCat = k => hit.filter(v => v.cat === k || (k === '其他' && !VEN_CATS.includes(v.cat))).sort(byName);
-    const cats = VEN_CATS.filter(k => k !== '其他' || ven.list.some(v => v.cat === '其他' || !VEN_CATS.includes(v.cat)));
+    const all = venCats();
+    const inCat = k => hit.filter(v => v.cat === k || (k === '其他' && !all.includes(v.cat))).sort(byName);
+    const cats = all.filter(k => k !== '其他' || ven.list.some(v => v.cat === '其他' || !all.includes(v.cat)));
     const banner = !venDemo() && db && !ven.cloud && ven.loaded
       ? `<div class="ven-banner">廠商資料表還沒建立，目前只存在這台裝置上，其他裝置看不到。照我給的步驟在 Supabase 建好資料表後，重新整理就會自動上傳。</div>` : '';
     let body;
@@ -3591,7 +4013,7 @@
   }
   // ── 廠商資料視窗：每一欄離開時自動儲存 ──
   function newVendor(cat) {
-    const v = { id: venId(), cat: VEN_CATS.includes(cat) ? cat : '其他', name: '', people: [P('')], _new: true };
+    const v = { id: venId(), cat: venCats().includes(cat) ? cat : '其他', name: '', people: [P('')], _new: true };
     ven.list.push(v); openVendor(v.id);
     setTimeout(() => document.querySelector('#vd-body .vd-name')?.focus(), 60);
   }
@@ -3638,6 +4060,20 @@
       else { el.style.transition = 'transform 0.2s'; el.style.transform = ''; setTimeout(() => { el.style.transition = ''; }, 220); }
     });
   })();
+  // 分類選單不列「其他」（只有本來就在其他的廠商才看得到）；最後一項「＋ 新增」：換成輸入框，打好按新增（或 Enter）就套用；按取消或空白就回到原本的分類
+  function venCatPick(el) {
+    if (el.value !== '__new') { venField('cat', el); renderVendors(); return; }
+    const box = document.createElement('span'); box.className = 'ven-newcat';
+    box.innerHTML = `<input placeholder="輸入新分類，例如：妝髮" onkeydown="if(event.key==='Enter'&&!event.isComposing)venCatAdd(this);if(event.key==='Escape')renderVendorModal()"><button type="button" onclick="venCatAdd(this.previousElementSibling)">新增</button><button type="button" class="x" onclick="renderVendorModal()">取消</button>`;
+    el.replaceWith(box); box.querySelector('input').focus();
+  }
+  function venCatAdd(input) {
+    const name = input.value.trim().replace(/\s+/g, ' ');
+    if (!name || name === '__new') { renderVendorModal(); return; }
+    venField('cat', { value: name });
+    renderVendorModal(); renderVendors();
+    showToast(`分類改為「${name}」✓`);
+  }
   function venField(key, el) {
     const v = ven.list.find(x => x.id === ven.editing); if (!v) return;
     const val = el.value.trim(); if ((v[key] || '') === val) return;
@@ -3725,7 +4161,7 @@
     document.getElementById('vd-body').innerHTML = head(`<button type="button" class="vv-edit on" onclick="venEdit(false)">完成</button>`) + `
       <input type="text" class="vd-name" value="${a(v.name)}" placeholder="公司或店家名稱" onblur="venField('name',this)" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()">
       <div class="vv-box ve-box">
-        <label class="ve-row"><span>分類</span><select onchange="venField('cat',this)">${VEN_CATS.map(k => `<option${v.cat === k ? ' selected' : ''}>${k}</option>`).join('')}</select></label>
+        <label class="ve-row"><span>分類</span><select onchange="venCatPick(this)">${venCats().filter(k => k !== '其他' || !venCats().slice(0, -1).includes(v.cat)).map(k => `<option${v.cat === k ? ' selected' : ''}>${esc(k)}</option>`).join('')}<option value="__new">＋ 新增</option></select></label>
         ${field('特色', 'tags', '例：日本錦緞、人像')}
         ${field('電話', 'phone', '公司電話', ' inputmode="tel"')}
         ${field('Email', 'email', '公司信箱', ' inputmode="email"')}
@@ -3948,7 +4384,7 @@
     if (missingOnly) {
       const miss = cases.filter(inViewYear).filter(isMissing);
       list = list.filter(isMissing);
-      bar = `<div class="filter-bar"><span>只顯示缺資料的專案：缺日期 ${miss.filter(c=>missingWhat(c).includes('缺日期')).length} 個・缺報價 ${miss.filter(c=>missingWhat(c).includes('缺報價')).length} 個・已收頭款沒填收款日期 ${miss.filter(c=>missingWhat(c).includes('缺頭款收款日期')).length} 個</span><button onclick="missingOnly=false;renderAll()">顯示全部</button></div>`;
+      bar = `<div class="filter-bar"><span>只顯示缺資料的專案：缺日期 ${miss.filter(c=>missingWhat(c).includes('缺日期')).length} 個・缺報價 ${miss.filter(c=>missingWhat(c).includes('缺報價')).length} 個・已收頭款沒填收款日期 ${miss.filter(c=>missingWhat(c).includes('缺頭款收款日期')).length} 個・缺終止原因 ${miss.filter(c=>missingWhat(c).includes('缺終止原因')).length} 個</span><button onclick="missingOnly=false;renderAll()">顯示全部</button></div>`;
     }
     const con = document.getElementById('groups-container');
     if (!cases.length) { con.innerHTML='<div class="empty" style="margin-top:60px">還沒有專案<br><small>點右上角「＋ 新增專案」開始</small></div>'; return; }
@@ -3969,12 +4405,13 @@
   function renderGroupBody(status, group) {
     const rows = group.map(c => {
       const num  = caseNumber(c);
-      const date = c.start_date && c.end_date ? `${fmtDate(c.start_date)} → ${fmtDate(c.end_date)}` : fmtDate(c.start_date)||'';
+      // 同一天開始結束就只寫一個日期
+      const date = c.start_date && c.end_date && c.end_date !== c.start_date ? `${fmtSlash(c.start_date)} → ${fmtSlash(c.end_date, c.start_date)}` : fmtSlash(c.start_date)||'';
       const pri  = c.priority||'中';
       const sel  = viewingId===c.id ? ' selected' : '';
       return `<div class="table-row${sel}" onclick="openPanel('${c.id}')">
         <div class="td td-name">
-          <span class="td-icon">📄</span>
+          ${quoteIcon(c)}
           <span class="td-text">${esc(c.name)}</span>
           ${missingOnly ? missingWhat(c).map(m=>`<span class="miss-tag">${m}</span>`).join('') : ''}
         </div>
@@ -3991,7 +4428,7 @@
           <span class="badge b-pay-${payLabel(c.payment_status)||'未收款'}" onclick="event.stopPropagation();showInlineDD(this,payItems('${c.id}'),v=>updateField('${c.id}','payment_status',v))">${payLabel(c.payment_status)||'未收款'}</span>
         </div>
         <div class="td">
-          <span class="badge b-pri-${pri}" onclick="event.stopPropagation();showInlineDD(this,PRIORITY_DD_ITEMS,v=>updateField('${c.id}','priority',v))">${pri}</span>
+          <span class="badge b-pri-${pri}" onclick="event.stopPropagation();showInlineDD(this,PRIORITY_DD_ITEMS,v=>updateField('${c.id}','priority',v))">${priLabel(pri)}</span>
         </div>
         <div class="td td-note" style="text-align:right;padding-right:12px">${c.quote_amount?('NT$ '+Number(c.quote_amount).toLocaleString()):''}</div>
         <div class="td">
@@ -4053,13 +4490,13 @@
           <input class="task-name-input" inputmode="numeric" placeholder="0" value="${Number(t.amount)?Number(t.amount).toLocaleString():''}" onfocus="this.value=this.value.replace(/,/g,'')" onblur="updateCost(${i},'amount',this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()">
         </div>
         <div class="cost-date-cell${t.date ? '' : ' empty-d'}" title="${t.date ? fmtDate(t.date) + '，財務算在這個月' : '沒填的話，財務算在尾款或結束日期那個月'}" onclick="showSingleDatePicker(this,'${t.date||''}',v=>updateCost(${i},'date',v||''))">
-          <span class="cd-long">${t.date ? fmtDate(t.date) : '選擇日期'}</span><span class="cd-short">${t.date ? `${t.date.slice(0,4) !== String(new Date().getFullYear()) ? t.date.slice(2,4) + '/' : ''}${+t.date.slice(5,7)}/${+t.date.slice(8,10)}` : '日期'}</span>
+          <span class="cd-long">${t.date ? fmtSlash(t.date) : '選擇日期'}</span><span class="cd-short">${t.date ? `${t.date.slice(0,4) !== String(new Date().getFullYear()) ? t.date.slice(2,4) + '/' : ''}${+t.date.slice(5,7)}/${+t.date.slice(8,10)}` : '日期'}</span>
           <button class="task-del" onclick="event.stopPropagation();deleteCost(${i})">✕</button>
         </div>
       </div>`).join('');
 
     const taskRows = tasks.map((t,i) => `
-      <div class="task-row">
+      <div class="task-row" data-tid="${esc(t.id||'')}">
         <div class="task-name-cell">
           <span class="task-icon-sm">${i+1}</span>
           <input class="task-name-input" placeholder="添加" value="${esc(t.name)}" onblur="updateTaskName(${i},this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()">
@@ -4072,7 +4509,7 @@
           <input class="task-note-input" value="${esc(t.note||'')}" placeholder="添加" onblur="updateTaskNote(${i},this.value)" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()">
         </div>
         <div class="task-date-cell" onclick="event.stopPropagation();showSingleDatePicker(this,'${t.date||''}',v=>updateTaskDate(${i},v||''))">
-          <span class="task-date-text" style="pointer-events:none;flex:1">${t.date ? fmtDate(t.date) : '<span style="color:#DDD">選擇日期</span>'}</span>
+          <span class="task-date-text" style="pointer-events:none;flex:1">${t.date ? fmtSlash(t.date) : '<span style="color:#DDD">選擇日期</span>'}</span>
           ${t.date?`<button class="gcal-btn" onclick="event.stopPropagation();addTaskToGCal(${i})" title="加入 Google 日曆" style="padding:1px 2px;position:relative;z-index:2"><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="20" rx="2.5" stroke="#1a73e8" stroke-width="2"/><line x1="2" y1="9" x2="22" y2="9" stroke="#1a73e8" stroke-width="2"/><line x1="8" y1="1" x2="8" y2="5" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="1" x2="16" y2="5" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}
           <button class="task-del-mob" onclick="event.stopPropagation();deleteTask(${i})">✕</button>
         </div>
@@ -4081,7 +4518,7 @@
     document.getElementById('panel-scroll').innerHTML = `
       <div class="panel-top">
         <button class="panel-close-btn" onclick="closePanel()">← 收起</button>
-        <div style="display:flex;gap:6px"><button class="panel-edit-btn" onclick="openQuoteModal()" title="${caseQuoteFile(c) ? '查看報價單' : '上傳報價單'}">報價單${caseQuoteFile(c) ? '<span class="qt-dot"></span>' : ''}</button><button class="panel-edit-btn" onclick="openInvoiceModal()">✎ 發票資訊</button></div>
+        <div style="display:flex;gap:6px"><button class="panel-edit-btn" onclick="openQuoteModal()" title="${caseQuoteFile(c) ? `查看報價單（${caseQuoteFiles(c).length} 張）` : '上傳報價單'}">報價單${caseQuoteFile(c) ? '<span class="qt-dot"></span>' : ''}</button><button class="panel-edit-btn" onclick="openInvoiceModal()">✎ 發票資訊</button></div>
       </div>
       <div class="panel-title" contenteditable="true" spellcheck="false" onblur="savePanelTitle(this)" onkeydown="if(event.key==='Enter'&&!event.isComposing){event.preventDefault();this.blur()}">${esc(c.name)}</div>
       <div class="panel-sub">
@@ -4108,35 +4545,34 @@
         <div class="prop-row">
           <div class="prop-label">日期</div>
           <div class="prop-value" style="display:flex;align-items:center;gap:8px">
-            <span class="prop-plain" style="cursor:pointer;flex:1" onclick="showDateRangePicker(this,'${c.id}')">${c.start_date&&c.end_date?`${fmtDate(c.start_date)} → ${fmtDateShort(c.end_date, c.start_date)}`:fmtDate(c.start_date)||'<span style="color:#DDD">點擊設定</span>'}</span>
+            <span class="prop-plain" style="cursor:pointer;flex:1" onclick="showDateRangePicker(this,'${c.id}')">${c.start_date&&c.end_date&&c.end_date!==c.start_date?`${fmtSlash(c.start_date)} → ${fmtSlash(c.end_date, c.start_date)}`:fmtSlash(c.start_date)||'<span style="color:#DDD">點擊設定</span>'}</span>
             ${(c.start_date||c.end_date||c.deadline)?`<button class="gcal-btn" onclick="addToGoogleCalendar('${c.id}')" title="加入 Google 日曆"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="20" rx="2.5" stroke="#1a73e8" stroke-width="2"/><line x1="2" y1="9" x2="22" y2="9" stroke="#1a73e8" stroke-width="2"/><line x1="8" y1="1" x2="8" y2="5" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="1" x2="16" y2="5" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}
           </div>
         </div>
         <div class="prop-row">
-          <div class="prop-label">Deadline</div>
+          <div class="prop-label" data-due="deadline">Deadline</div>
           <div class="prop-value" style="display:flex;align-items:center;gap:8px">
-            <span class="prop-plain ${deadlineInfo(c).cls}" style="cursor:pointer;flex:1" onclick="showSingleDatePicker(this,'${c.deadline||''}',v=>updateField('${c.id}','deadline',v))">${fmtDate(c.deadline)||'<span style="color:#DDD">點擊設定</span>'}${deadlineInfo(c).note?`<span class="dl-note">${deadlineInfo(c).note}</span>`:''}</span>
+            <span class="prop-plain ${deadlineInfo(c).cls}" style="cursor:pointer;flex:1" onclick="showSingleDatePicker(this,'${c.deadline||''}',v=>updateField('${c.id}','deadline',v))">${fmtSlash(c.deadline)||'<span style="color:#DDD">點擊設定</span>'}${deadlineInfo(c).note?`<span class="dl-note">${deadlineInfo(c).note}</span>`:''}</span>
             ${c.deadline?`<button class="gcal-btn" onclick="event.stopPropagation();addDeadlineToGCal('${c.id}')" title="加入 Google 日曆"><svg width="13" height="13" viewBox="0 0 24 24" fill="none"><rect x="2" y="3" width="20" height="20" rx="2.5" stroke="#1a73e8" stroke-width="2"/><line x1="2" y1="9" x2="22" y2="9" stroke="#1a73e8" stroke-width="2"/><line x1="8" y1="1" x2="8" y2="5" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="1" x2="16" y2="5" stroke="#1a73e8" stroke-width="2" stroke-linecap="round"/></svg></button>`:''}
           </div>
         </div>
         <div class="prop-row">
-          <div class="prop-label">優先級</div>
-          <div class="prop-value"><span class="badge b-pri-${c.priority||'中'}" onclick="showInlineDD(this,PRIORITY_DD_ITEMS,v=>updateField('${c.id}','priority',v))">${c.priority||'中'}</span></div>
-        </div>
-        <div class="prop-row">
           <div class="prop-label">客戶</div>
-          <div class="prop-value" style="display:flex;align-items:center;gap:8px"><input class="prop-input" list="client-list" autocomplete="off" placeholder="添加" value="${esc(c.client||'').replace(/"/g,'&quot;')}" onblur="savePanelField('client',this)" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()">${(c.client||'').trim() ? `<button class="cl-link" onclick="openClient(cases.find(x=>x.id===viewingId).client)" title="看這個客戶的所有案件">客戶紀錄 ›</button>` : ''}</div>
+          <div class="prop-value pay-row cl-row"><div class="pay-col" style="display:flex;align-items:center;min-width:0"><input class="prop-input" style="min-width:0" list="client-list" autocomplete="off" placeholder="添加" value="${esc(c.client||'').replace(/"/g,'&quot;')}" onblur="savePanelField('client',this)" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()"></div>
+            <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0"><span style="color:#AAA;flex-shrink:0;font-size:0.83rem;font-weight:400">窗口</span><input class="prop-input" style="min-width:0" placeholder="添加" value="${esc(caseMeta(c).contact||'').replace(/"/g,'&quot;')}" onblur="if(this.value.trim()!==(caseMeta(cases.find(x=>x.id===viewingId)).contact||''))setMeta('contact',this.value.trim())" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()"></div>${(c.client||'').trim() ? `<button class="cl-link" onclick="openClient(cases.find(x=>x.id===viewingId).client)" title="看這個客戶的所有案件">客戶紀錄 ›</button>` : ''}</div>
         </div>
         <div class="prop-row">
           <div class="prop-label">案件來源</div>
-          <div class="prop-value" onclick="showInlineDD(this,SOURCE_DD_ITEMS,v=>setMeta('source',v))" style="cursor:pointer">
-            ${caseMeta(c).source ? `<span class="badge b-meta">${esc(caseMeta(c).source)}</span>` : '<span style="color:#DDD">點擊設定</span>'}
+          <div class="prop-value pay-row cl-row"><div class="pay-col" onclick="showInlineDD(this,SOURCE_DD_ITEMS,v=>setMeta('source',v))" style="cursor:pointer;display:flex;align-items:center">
+            ${caseMeta(c).source ? `<span class="badge b-meta">${esc(caseMeta(c).source)}</span>` : '<span style="color:#DDD">點擊設定</span>'}</div>
+            <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0"><span style="color:#AAA;flex-shrink:0;font-size:0.83rem;font-weight:400">介紹人</span><input class="prop-input" style="min-width:0" list="ref-list" autocomplete="off" placeholder="誰介紹的、哪篇貼文" title="可以直接選以前的客戶或案子，年終就能算出誰帶來最多案子" value="${esc(caseMeta(c).ref||'').replace(/"/g,'&quot;')}" onblur="if(this.value.trim()!==(caseMeta(cases.find(x=>x.id===viewingId)).ref||''))setMeta('ref',this.value.trim())" onkeydown="if(event.key==='Enter'&&!event.isComposing)this.blur()">
+            <datalist id="ref-list">${[...new Set([...cases.map(x => (x.client || '').trim()), ...cases.filter(x => x.id !== c.id).map(x => x.name)].filter(Boolean))].map(v => `<option value="${esc(v).replace(/"/g,'&quot;')}">`).join('')}</datalist></div>
           </div>
         </div>
         <div class="prop-row">
           <div class="prop-label">接案日期</div>
           <div class="prop-value" style="cursor:pointer" title="確定接下這個案子的那天，年度稽核依這個日期歸年" onclick="showSingleDatePicker(this,'${caseGotDate(c)}',v=>setMeta('got',v||''))">
-            ${caseMeta(c).got ? `<span class="prop-plain">${fmtDate(caseMeta(c).got)}</span>` : `<span style="color:#BBB">${caseCreatedDate(c) ? fmtDate(caseCreatedDate(c)) : '點擊設定'}</span>`}
+            ${caseMeta(c).got ? `<span class="prop-plain">${fmtSlash(caseMeta(c).got)}</span>` : `<span style="color:#BBB">${caseCreatedDate(c) ? fmtSlash(caseCreatedDate(c)) : '點擊設定'}</span>`}
           </div>
         </div>
         <div class="prop-row">
@@ -4164,16 +4600,22 @@
         <div class="prop-row">
           <div class="prop-label">收款日期</div>
           <div class="prop-value pay-row">${isFull(c) ? `
-            <span class="prop-plain" style="cursor:pointer;white-space:nowrap" title="全款收款日期" onclick="showSingleDatePicker(this,'${casePaidDate(c)}',v=>savePaidDate(v))">${fmtDate(casePaidDate(c))||'<span style="color:#DDD">全款</span>'}</span>` : `
-            <span class="prop-plain pay-col pay-date${caseDepositDate(c)?' filled':''}" data-l="頭款" style="cursor:pointer;white-space:nowrap" title="頭款收款日期" onclick="showSingleDatePicker(this,'${caseDepositDate(c)}',v=>savePaidDate(v,'date1'))">${fmtDate(caseDepositDate(c))||'<span style="color:#DDD">頭款</span>'}</span>
-            <span class="prop-plain pay-date${casePaidDate(c)?' filled':''}" data-l="尾款" style="cursor:pointer;flex:1;white-space:nowrap" title="尾款收款日期" onclick="showSingleDatePicker(this,'${casePaidDate(c)}',v=>savePaidDate(v))">${fmtDate(casePaidDate(c))||'<span style="color:#DDD">尾款</span>'}</span>`}
+            <span class="prop-plain" style="cursor:pointer;white-space:nowrap" title="全款收款日期" onclick="showSingleDatePicker(this,'${casePaidDate(c)}',v=>savePaidDate(v))">${fmtSlash(casePaidDate(c))||'<span style="color:#DDD">全款</span>'}</span>` : `
+            <span class="prop-plain pay-col pay-date${caseDepositDate(c)?' filled':''}" data-l="頭款" style="cursor:pointer;white-space:nowrap" title="頭款收款日期" onclick="showSingleDatePicker(this,'${caseDepositDate(c)}',v=>savePaidDate(v,'date1'))">${fmtSlash(caseDepositDate(c))||'<span style="color:#DDD">頭款</span>'}</span>
+            <span class="prop-plain pay-date${casePaidDate(c)?' filled':''}" data-l="尾款" style="cursor:pointer;flex:1;white-space:nowrap" title="尾款收款日期" onclick="showSingleDatePicker(this,'${casePaidDate(c)}',v=>savePaidDate(v))">${fmtSlash(casePaidDate(c))||'<span style="color:#DDD">尾款</span>'}</span>`}
           </div>
+        </div>
+        <div class="prop-row">
+          <div class="prop-label">工時</div>
+          <div class="prop-value" style="cursor:pointer" title="到時程的「工時」補記" onclick="openTimeFor('${c.id}')">${(() => { const t = caseTime(c);
+            return t.total ? `<span class="prop-plain">${TIME_KINDS.map(([k, l]) => t[k] ? `${l} ${fmtDays(t[k])}` : '').filter(Boolean).join('・')} ＝ <b>${fmtDays(t.total)} 天</b></span>${commHeavy(t) ? `<span class="tm-warn" title="下次報價可以寫明包含幾次修改">溝通修改佔 ${Math.round(t.comm / t.total * 100)}%</span>` : ''}`
+              : '<span style="color:#DDD">還沒記，點這裡補記</span>'; })()}</div>
         </div>
       </div>
 
-      <div class="section-hd">項目</div>
+      <div class="section-hd">階段項目</div>
       <div class="task-tbl">
-        <div class="task-head"><div class="task-th">名稱</div><div class="task-th task-th-st">狀態</div><div class="task-th task-th-note">備註</div><div class="task-th">日期</div></div>
+        <div class="task-head"><div class="task-th">名稱</div><div class="task-th task-th-st">狀態</div><div class="task-th task-th-note">備註</div><div class="task-th">交付日期</div></div>
         ${taskRows}
         <button class="btn-add-task" onclick="addTask()">＋ 新增</button>
       </div>
